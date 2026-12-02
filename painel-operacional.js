@@ -769,17 +769,28 @@ byId('kpis').addEventListener('click',abreKpi);
 byId('kpis').addEventListener('keydown',function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); abreKpi(ev); } });
 var rt; addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ S.redraw(); },140); });
 
-/* ---------- Ano a ano: faturamento mês a mês, ano corrente × anterior ----------
+/* ---------- Ano a ano: faturamento ou volume mês a mês, ano corrente × anterior ----------
    Fonte: operacional-historico.json (cifrado), mantido por scripts/vendas-historico.mjs
    a partir dos relatórios diários do Argo. Mês corrente é parcial (dias 1 a N): a
    comparação com o ano anterior usa o mesmo mês no ritmo proporcional (× N/dias do mês),
-   a mesma regra das metas do painel. Meses sem os dois anos ficam fora dos totais. */
+   a mesma regra das metas do painel. Meses sem os dois anos ficam fora dos totais.
+   Botão Faturamento/Volume (window.AA_MODO): volume = campo "litros" do histórico,
+   sempre só dos postos (Transportadora e Holding não vendem combustível). */
 window.renderHistorico=function(H){
   var sec=byId('anoAno'); if(!sec) return;
   var M=H&&H.meses?H.meses:{}, refs=Object.keys(M).sort();
   if(!refs.length){ sec.hidden=true; return; }
   var D=window.DADOS_PAINEL||{}, mesRef=(D.meta&&D.meta.mes_ref)||refs[refs.length-1];
   var ano=+mesRef.slice(0,4), ant=ano-1, mesCur=+mesRef.slice(5,7);
+  /* medida da seção: faturamento (R$) ou volume de combustíveis (L) */
+  var temVol=refs.some(function(r){ return isFinite(M[r].litros); });
+  var VOL=window.AA_MODO==='vol'&&temVol;
+  var med=byId('aaMedida'); if(med){ med.hidden=!temVol; byId('aaVol').setAttribute('aria-pressed',VOL?'true':'false'); byId('aaFat').setAttribute('aria-pressed',VOL?'false':'true'); }
+  var vget=function(x){ return VOL?x.litros:x.fat; };
+  var vproj=function(x){ if(!VOL) return x.proj; return (!x.fechado&&x.dias_dec>0&&isFinite(x.litros))?x.litros/x.dias_dec*x.dias_mes:NaN; };
+  var ltsCurto=function(v){ return v>=1e6?nf1.format(v/1e6)+' mi L':(v>=1e3?nf0.format(v/1e3)+' mil L':nf0.format(Math.round(v))+' L'); };
+  var fV=VOL?function(v){ return nf0.format(Math.round(v))+' L'; }:brl;
+  var fVC=VOL?ltsCurto:brlCurto;
   /* "Grupo": soma às vendas dos postos o faturamento das outras empresas (H.empresas: Transportadora, Holding), mês a mês */
   var EMP=H.empresas||{}, EMPK=Object.keys(EMP).filter(function(e){ return EMP[e]&&EMP[e].meses; }), GRUPO=!!window.AA_GRUPO&&EMPK.length>0;
   var seg=byId('segGrupo'); if(seg){ seg.hidden=!EMPK.length; byId('gGrupo').setAttribute('aria-pressed',GRUPO?'true':'false'); byId('gPostos').setAttribute('aria-pressed',GRUPO?'false':'true'); }
@@ -797,11 +808,11 @@ window.renderHistorico=function(H){
   var ROWS=[], sPrev=0, sCur=0, nPer=0, semBase=[], ultimo=null;
   for(var m=1;m<=12;m++){
     var cur=g(ano,m), prev=g(ant,m);
-    var r={m:m, nome:cap(MES_NOME[m-1]), abr:MES_ABR[m-1].toUpperCase(), cur:cur, prev:prev, curV:cur?cur.fat:NaN, prevV:prev?prev.fat:NaN, parcial:!!(cur&&!cur.fechado), base:NaN, cresc:NaN};
-    if(cur&&prev){
-      r.base = r.parcial ? prev.fat*cur.dias_dec/cur.dias_mes : prev.fat;
-      r.cresc = var_(cur.fat, r.base);
-      sPrev+=r.base; sCur+=cur.fat; nPer++;
+    var r={m:m, nome:cap(MES_NOME[m-1]), abr:MES_ABR[m-1].toUpperCase(), cur:cur, prev:prev, curV:cur?vget(cur):NaN, prevV:prev?vget(prev):NaN, projV:cur?vproj(cur):NaN, parcial:!!(cur&&!cur.fechado), base:NaN, cresc:NaN};
+    if(isFinite(r.curV)&&isFinite(r.prevV)){
+      r.base = r.parcial ? r.prevV*cur.dias_dec/cur.dias_mes : r.prevV;
+      r.cresc = var_(r.curV, r.base);
+      sPrev+=r.base; sCur+=r.curV; nPer++;
     } else if(cur||prev){ if(m<=mesCur) semBase.push(MES_ABR[m-1]); }
     if(cur) ultimo=r;
     ROWS.push(r);
@@ -811,15 +822,15 @@ window.renderHistorico=function(H){
   var pMes=ultimo?ultimo.nome:'';
   /* cards */
   var cards=[
-    {lbl:'Total '+ant+' · mesmo período', big:temPer?brlCurto(sPrev):'—', sub: temPer?((function(){ var ms=ROWS.filter(function(r){return r.cur&&r.prev;}).map(function(r){return r.abr.toLowerCase();}); return ms.length>2?ms[0]+'–'+ms[ms.length-1]:ms.join(', '); })()+(ultimo&&ultimo.parcial&&ultimo.prev?' · '+ultimo.nome.slice(0,3)+' no ritmo de '+ultimo.cur.dias_dec+' dia'+(ultimo.cur.dias_dec>1?'s':''):'')):'sem meses com os dois anos'},
-    {lbl:'Total '+ano+' até '+(corte?corte.slice(0,5):'hoje'), big:temPer?brlCurto(sCur):'—', sub: ultimo?('01/01 a '+(corte?corte.slice(0,5):'')+' · '+(ultimo.parcial?pMes.toLowerCase()+' parcial':'meses fechados')):''},
-    {lbl:'Crescimento no período', big:temPer?pct(cresc):'—', cls:'cresc'+(temPer?(cresc>=0?' pos':' neg'):''), sub: temPer?(brlCurto(Math.abs(sCur-sPrev))+' '+(sCur>=sPrev?'a mais':'a menos')+' que '+ant):''}
+    {lbl:'Total '+ant+' · mesmo período', big:temPer?fVC(sPrev):'—', sub: temPer?((function(){ var ms=ROWS.filter(function(r){return isFinite(r.curV)&&isFinite(r.prevV);}).map(function(r){return r.abr.toLowerCase();}); return ms.length>2?ms[0]+'–'+ms[ms.length-1]:ms.join(', '); })()+(ultimo&&ultimo.parcial&&ultimo.prev?' · '+ultimo.nome.slice(0,3)+' no ritmo de '+ultimo.cur.dias_dec+' dia'+(ultimo.cur.dias_dec>1?'s':''):'')):'sem meses com os dois anos'},
+    {lbl:'Total '+ano+' até '+(corte?corte.slice(0,5):'hoje'), big:temPer?fVC(sCur):'—', sub: ultimo?('01/01 a '+(corte?corte.slice(0,5):'')+' · '+(ultimo.parcial?pMes.toLowerCase()+' parcial':'meses fechados')):''},
+    {lbl:'Crescimento no período', big:temPer?pct(cresc):'—', cls:'cresc'+(temPer?(cresc>=0?' pos':' neg'):''), sub: temPer?(fVC(Math.abs(sCur-sPrev))+' '+(sCur>=sPrev?'a mais':'a menos')+' que '+ant):''}
   ];
   byId('aaCards').innerHTML=cards.map(function(k){ return '<div class="kpi '+(k.cls||'')+'"><div class="lbl">'+esc(k.lbl)+'</div><div class="big'+(k.cls&&k.cls.indexOf('pos')>=0?' pos':(k.cls&&k.cls.indexOf('neg')>=0?' neg':''))+'">'+esc(k.big)+'</div><div class="sub">'+esc(k.sub)+'</div></div>'; }).join('');
-  byId('aaNota').textContent=(GRUPO?'Grupo: ':'Postos: ')+ano+' contra '+ant+', mês a mês.';
-  byId('aaNota').title=(GRUPO?'Faturamento do grupo — postos (combustíveis + mercadorias e serviços) mais '+EMPK.map(function(e){return EMP[e].nome;}).join(' e '):'Faturamento total dos postos (combustíveis + mercadorias e serviços)')+'. Mês corrente parcial comparado no ritmo proporcional.';
+  byId('aaNota').textContent=(VOL?'Volume dos postos: ':(GRUPO?'Grupo: ':'Postos: '))+ano+' contra '+ant+', mês a mês.';
+  byId('aaNota').title=(VOL?'Litros de combustíveis vendidos pelos postos. Transportadora e Holding não entram (não vendem combustível)':(GRUPO?'Faturamento do grupo — postos (combustíveis + mercadorias e serviços) mais '+EMPK.map(function(e){return EMP[e].nome;}).join(' e '):'Faturamento total dos postos (combustíveis + mercadorias e serviços)'))+'. Mês corrente parcial comparado no ritmo proporcional.';
   /* tabela */
-  var cel=function(v,cls){ return '<td class="n '+(cls||'')+'">'+(isFinite(v)?brl(v):'—')+'</td>'; };
+  var cel=function(v,cls){ return '<td class="n '+(cls||'')+'">'+(isFinite(v)?fV(v):'—')+'</td>'; };
   var celP=function(v){ return '<td class="n '+(isFinite(v)?(v>=0?'pos':'neg'):'')+'">'+(isFinite(v)?pct(v):'—')+'</td>'; };
   byId('aaTbl').querySelector('thead').innerHTML='<tr><th>Mês</th><th>'+ant+'</th><th>'+ano+'</th><th>Crescimento</th></tr>';
   var tb=ROWS.map(function(r){
@@ -829,21 +840,22 @@ window.renderHistorico=function(H){
   });
   tb.push('<tr class="grp"><td>Total do período<span class="mini">meses com os dois anos'+(ultimo&&ultimo.parcial?' · '+pMes.toLowerCase()+' no ritmo':'')+'</span></td>'+cel(temPer?sPrev:NaN)+cel(temPer?sCur:NaN,'cur')+celP(temPer?cresc:NaN)+'</tr>');
   /* ano inteiro: ano anterior realizado (12 meses) × projeção do corrente (fechados + mês corrente projetado + restantes no ritmo do crescimento do período) */
-  var prevAno=0, prevOk=true; for(var i=1;i<=12;i++){ var p=g(ant,i); if(p&&p.fechado) prevAno+=p.fat; else prevOk=false; }
+  var prevAno=0, prevOk=true; for(var i=1;i<=12;i++){ var p=g(ant,i); if(p&&p.fechado&&isFinite(vget(p))) prevAno+=vget(p); else prevOk=false; }
   var projAno=0, projOk=temPer;
   for(var j=1;j<=12;j++){ var c=g(ano,j), q=g(ant,j);
-    if(c&&c.fechado) projAno+=c.fat;
-    else if(c&&!c.fechado) projAno+=(isFinite(c.proj)?c.proj:c.fat);
-    else if(q&&q.fechado) projAno+=q.fat*(1+cresc/100);
+    if(c&&c.fechado&&isFinite(vget(c))) projAno+=vget(c);
+    else if(c&&!c.fechado&&isFinite(vget(c))) projAno+=(isFinite(vproj(c))?vproj(c):vget(c));
+    else if(q&&q.fechado&&isFinite(vget(q))) projAno+=vget(q)*(1+cresc/100);
     else projOk=false; }
-  tb.push('<tr class="grp"><td>Ano inteiro<span class="mini">'+ant+' realizado × '+ano+' projetado</span></td>'+cel(prevOk?prevAno:NaN)+'<td class="n cur">'+(projOk?brl(projAno)+'<span class="mini">projeção</span>':'—')+'</td>'+celP(prevOk&&projOk?var_(projAno,prevAno):NaN)+'</tr>');
+  tb.push('<tr class="grp"><td>Ano inteiro<span class="mini">'+ant+' realizado × '+ano+' projetado</span></td>'+cel(prevOk?prevAno:NaN)+'<td class="n cur">'+(projOk?fV(projAno)+'<span class="mini">projeção</span>':'—')+'</td>'+celP(prevOk&&projOk?var_(projAno,prevAno):NaN)+'</tr>');
   byId('aaTbl').querySelector('tbody').innerHTML=tb.join('');
   /* rodapé */
   var foot=[];
   if(semBase.length) foot.push('Sem os dois anos no histórico: '+semBase.join(', ')+' — ficam fora dos totais até a semeadura dos relatórios antigos.');
   if(ultimo&&ultimo.parcial) foot.push(pMes+' com '+ultimo.cur.dias_dec+' de '+ultimo.cur.dias_mes+' dias: barra clara = projetado.');
   if(!prevOk) foot.push('"Ano inteiro" aparece quando '+ant+' tiver os 12 meses no histórico.');
-  if(GRUPO){
+  if(VOL&&GRUPO) foot.push('Volume é só dos postos — a abrangência Grupo não muda esta medida.');
+  if(GRUPO&&!VOL){
     var per=ROWS.filter(function(r){return r.cur&&r.prev;}).map(function(r){return r.cur.ref;});
     var rowsPer=ROWS.filter(function(r){return r.cur&&r.prev;});
     var partes=EMPK.map(function(e){ var t=0, n=0; rowsPer.forEach(function(r){ if(r.cur.emp&&r.cur.emp.indexOf(e)>=0){ t+=extras(r.cur.ref,'fat',e,'acum',r.cur.fechado?null:{dec:r.cur.dias_dec,mes:r.cur.dias_mes}); n++; } }); var inf=infoEmpresa(e,EMP[e]); return inf.nome+' ('+inf.sig+') '+(n?brlCurto(t)+' em '+n+' '+(n>1?'meses':'mês'):'fora — sem os dois anos lançados'); });
@@ -855,7 +867,8 @@ window.renderHistorico=function(H){
     foot.push('Grupo em '+ano+': '+partes.join(' · ')+(intra>0?' — '+brlCurto(intra)+' faturado dentro do grupo, somado no bruto.':'.')+' Cada empresa só entra no mês em que tem os dois anos lançados'+(lanc.length?' ('+lanc.join(', ')+')':'')+'.'+(incs.length?' Meses parciais (entram com o que está lançado): '+incs.join(', ')+'.':''));
   }
   byId('aaFoot').textContent=foot.join(' ');
-  byId('aaEyebrow').textContent='Evolução mês a mês · faturamento '+(GRUPO?'do grupo':'dos postos');
+  byId('aaEyebrow').textContent='Evolução mês a mês · '+(VOL?'volume de combustíveis dos postos':'faturamento '+(GRUPO?'do grupo':'dos postos'));
+  byId('cAnoAno').setAttribute('aria-label',(VOL?'Volume de combustíveis':'Faturamento')+' mês a mês, ano atual contra o anterior');
   byId('aaLeg').innerHTML='<span><i style="background:var(--p1)"></i>'+ant+'</span><span><i style="background:var(--p3)"></i>'+ano+'</span><span><i style="background:var(--laranja);border-radius:50%"></i>crescimento %</span>';
   sec.hidden=false;
   /* gráfico: barras agrupadas + linha de crescimento */
@@ -864,7 +877,7 @@ window.renderHistorico=function(H){
     var W=Math.max(640, Math.min(1360, (svg.parentNode.clientWidth||880)));
     var L=58, Rm=46, TOP=30, BOT=26, H=270, PH=H-TOP-BOT, PW=W-L-Rm, slot=PW/12, bw=Math.min(22, slot*0.3);
     svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('width',W); svg.setAttribute('height',H);
-    var vmax=0; ROWS.forEach(function(r){ vmax=Math.max(vmax, r.prevV||0, r.curV||0, (r.cur&&r.cur.proj)||0); });
+    var vmax=0; ROWS.forEach(function(r){ vmax=Math.max(vmax, r.prevV||0, r.curV||0, r.projV||0); });
     var max=niceMax(vmax||1), y=function(v){ return TOP+PH-(v/max)*PH; };
     var gs=ROWS.filter(function(r){return isFinite(r.cresc);}).map(function(r){return Math.abs(r.cresc);});
     var gl=niceMax(Math.max(10, Math.max.apply(null, gs.length?gs:[10]))), y2=function(p){ return TOP+PH-((p+gl)/(2*gl))*PH; };
@@ -878,10 +891,10 @@ window.renderHistorico=function(H){
     ROWS.forEach(function(r,i){
       var x0=L+i*slot, xc=x0+slot/2;
       var lb=SVG('text',{x:xc,y:H-8,class:'axis cat','text-anchor':'middle'}); lb.textContent=r.abr; svg.appendChild(lb);
-      var tt='<b>'+r.nome+'</b><br>'+ant+': '+(isFinite(r.prevV)?brl(r.prevV):'—')+'<br>'+ano+': '+(isFinite(r.curV)?brl(r.curV):'—')+(r.parcial?' (dias 1 a '+r.cur.dias_dec+'; projeção '+brl(r.cur.proj||r.curV)+')':'')+(isFinite(r.cresc)?'<br>Crescimento: '+pct(r.cresc)+(r.parcial?' vs ritmo':''):'');
+      var tt='<b>'+r.nome+'</b><br>'+ant+': '+(isFinite(r.prevV)?fV(r.prevV):'—')+'<br>'+ano+': '+(isFinite(r.curV)?fV(r.curV):'—')+(r.parcial?' (dias 1 a '+r.cur.dias_dec+'; projeção '+fV(isFinite(r.projV)?r.projV:r.curV)+')':'')+(isFinite(r.cresc)?'<br>Crescimento: '+pct(r.cresc)+(r.parcial?' vs ritmo':''):'');
       if(isFinite(r.prevV)){ var b1=SVG('rect',{x:xc-bw-2,y:y(r.prevV),width:bw,height:Math.max(1,TOP+PH-y(r.prevV)),rx:4,fill:'var(--p1)'}); bind(b1,tt); svg.appendChild(b1); }
       if(isFinite(r.curV)){
-        if(r.parcial&&isFinite(r.cur.proj)){ var gh=SVG('rect',{x:xc+2,y:y(r.cur.proj),width:bw,height:Math.max(1,TOP+PH-y(r.cur.proj)),rx:4,fill:'var(--p3)','fill-opacity':'.18',stroke:'var(--p3)','stroke-dasharray':'3 3'}); bind(gh,tt); svg.appendChild(gh); }
+        if(r.parcial&&isFinite(r.projV)){ var gh=SVG('rect',{x:xc+2,y:y(r.projV),width:bw,height:Math.max(1,TOP+PH-y(r.projV)),rx:4,fill:'var(--p3)','fill-opacity':'.18',stroke:'var(--p3)','stroke-dasharray':'3 3'}); bind(gh,tt); svg.appendChild(gh); }
         var b2=SVG('rect',{x:xc+2,y:y(r.curV),width:bw,height:Math.max(1,TOP+PH-y(r.curV)),rx:4,fill:'var(--p3)'}); bind(b2,tt); svg.appendChild(b2);
       }
       if(isFinite(r.cresc)) pts.push({x:xc,y:y2(r.cresc),g:r.cresc});
@@ -901,6 +914,11 @@ window.renderHistorico=function(H){
     var troca=function(on){ window.AA_GRUPO=on; if(window.DADOS_PAINEL&&window.renderPainel) window.renderPainel(window.DADOS_PAINEL); if(window.DADOS_HIST) window.renderHistorico(window.DADOS_HIST); };
     byId('gGrupo').addEventListener('click',function(){ troca(true); });
     byId('gPostos').addEventListener('click',function(){ troca(false); });
+  }
+  if(!window.__aaMedida){ window.__aaMedida=true;
+    var trocaM=function(md){ window.AA_MODO=md; if(window.DADOS_HIST) window.renderHistorico(window.DADOS_HIST); };
+    byId('aaVol').addEventListener('click',function(){ trocaM('vol'); });
+    byId('aaFat').addEventListener('click',function(){ trocaM('fat'); });
   }
   if(!window.__aaResize){ window.__aaResize=true; var rt2; addEventListener('resize',function(){ clearTimeout(rt2); rt2=setTimeout(function(){ if(window.DADOS_HIST&&!byId('anoAno').hidden) window.renderHistorico(window.DADOS_HIST); },160); }); }
 };

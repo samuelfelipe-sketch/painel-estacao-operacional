@@ -415,12 +415,16 @@ table.dt tr.grp+tr td{border-top:1px dashed var(--line)}
     </details>
   </div>
 
-  <!-- Ano a ano: faturamento mês a mês do ano corrente contra o anterior (histórico cifrado em operacional-historico.json; sem ele a seção fica oculta) -->
+  <!-- Ano a ano: faturamento ou volume mês a mês do ano corrente contra o anterior (histórico cifrado em operacional-historico.json; sem ele a seção fica oculta) -->
   <section class="anoano" id="anoAno" hidden>
     <div class="sechd">
       <div>
         <h2>Ano a ano</h2>
         <p id="aaNota"></p>
+      </div>
+      <div class="seg" role="group" aria-label="Medida" id="aaMedida" hidden>
+        <button id="aaFat" aria-pressed="true">Faturamento</button>
+        <button id="aaVol" aria-pressed="false">Volume</button>
       </div>
     </div>
     <div class="kpis aacards" id="aaCards"></div>
