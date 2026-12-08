@@ -52,14 +52,14 @@ const ROTULOS_ANALISE = {
   'GNV': 'GNV', 'GC': 'GC', 'GA': 'GA', 'ET': 'ET', 'DS': 'DS', 'DC': 'DC', 'ARL': 'ARL',
   'TOTAL SIGLAS ET;GA;GC;GNV': 'OTTO', 'TOTAL SIGLAS DC;DS;DSA': 'DIESEL', 'GA;GC META MIX PERCENTUAL': 'MIX',
   'TOTAL COMBUSTÍVEIS': 'TOTCOMB', '2 - PRODUTOS AUTOMOTIVOS': 'AUTO', '3 - LOJA': 'LOJA', '4 - ARLA': 'ARLAV',
-  '5 - LAVAGEM': 'LAV', '6 - OUTROS': 'OUTROS', 'TOTAL MERCADORIAS': 'TOTMERC',
+  '5 - LAVAGEM': 'LAV', '6 - OUTROS': 'OUTROS', 'IMPORTAÇÃO - F6': 'IMPORT', 'TOTAL MERCADORIAS': 'TOTMERC',
 };
 const ROTULOS_PROJ = {
   'ARL - ARLA': 'ARL', 'DC - DIESEL S-500': 'DC', 'DS - DIESEL S-10 ADITIVADO V-POWER': 'DS', 'ET - ETANOL COMUM': 'ET',
   'GC - GASOLINA COMUM': 'GC', 'GNV - GÁS NATURAL VEICULAR': 'GNV', 'VP - GASOLINA ADITIVADA V-POWER': 'GA',
   'TOTAL SIGLAS DC;DS;DSA': 'DIESEL', 'TOTAL SIGLAS ET;GA;GC;GNV': 'OTTO', 'GA;GC META MIX PERCENTUAL': 'MIX',
   'TOTAL COMBUSTÍVEIS': 'TOTCOMB', '2 - PRODUTOS AUTOMOTIVOS': 'AUTO', '3 - LOJA': 'LOJA', '4 - ARLA': 'ARLAV',
-  '5 - LAVAGEM': 'LAV', '6 - OUTROS': 'OUTROS', 'MERCADORIAS': 'TOTMERC',
+  '5 - LAVAGEM': 'LAV', '6 - OUTROS': 'OUTROS', 'IMPORTAÇÃO - F6': 'IMPORT', 'MERCADORIAS': 'TOTMERC',
 };
 const NUM = /^-?\d{1,3}(\.\d{3})*(,\d+)?$|^-?\d+(,\d+)?$/;
 const num = s => parseFloat(s.replace(/\./g, '').replace(',', '.'));
@@ -135,10 +135,10 @@ const meta = {
 /* ---------- 3. cálculo (fórmulas de painel-operacional-regras.md §2) ---------- */
 const r6 = x => (x === null || x === undefined || !isFinite(x)) ? null : Math.round(x * 1e6) / 1e6;
 const pct = (a, b) => (a === null || b === null || !b) ? null : r6((a / b - 1) * 100);
-const ORDEM = ['GC', 'DS', 'DC', 'GA', 'ET', 'GNV', 'ARL', 'LOJA', 'AUTO', 'LAV', 'ARLAV'];
-const NOME = { GC: 'Gasolina Comum', DS: 'Diesel S-10 V-Power', DC: 'Diesel S-500', GA: 'Gasolina Ad. V-Power', ET: 'Etanol Comum', GNV: 'GNV', ARL: 'Arla (litros)', LOJA: 'Loja de Conveniência', AUTO: 'Produtos Automotivos', LAV: 'Lavagem', ARLAV: 'Arla (R$)' };
+const ORDEM = ['GC', 'DS', 'DC', 'GA', 'ET', 'GNV', 'ARL', 'LOJA', 'AUTO', 'LAV', 'ARLAV', 'IMPORT'];
+const NOME = { GC: 'Gasolina Comum', DS: 'Diesel S-10 V-Power', DC: 'Diesel S-500', GA: 'Gasolina Ad. V-Power', ET: 'Etanol Comum', GNV: 'GNV', ARL: 'Arla (litros)', LOJA: 'Loja de Conveniência', AUTO: 'Produtos Automotivos', LAV: 'Lavagem', ARLAV: 'Arla (R$)', IMPORT: 'Importação (F6)' };
 const NOME_CURTO = { DS: 'Diesel S-10', GA: 'V-Power', GC: 'Gasolina Comum', DC: 'Diesel S-500', ET: 'Etanol', GNV: 'GNV', ARL: 'Arla pista' };
-const COMB = ['GC', 'DS', 'DC', 'GA', 'ET', 'GNV', 'ARL'], OTTO = ['GC', 'GA', 'ET', 'GNV'], DIESEL = ['DS', 'DC'], MERC = ['LOJA', 'AUTO', 'LAV', 'ARLAV'];
+const COMB = ['GC', 'DS', 'DC', 'GA', 'ET', 'GNV', 'ARL'], OTTO = ['GC', 'GA', 'ET', 'GNV'], DIESEL = ['DS', 'DC'], MERC = ['LOJA', 'AUTO', 'LAV', 'ARLAV', 'IMPORT'];
 const GRUPOS = [['TOTCOMB', 'Total Combustíveis', 'comb'], ['OTTO', 'Ciclo Otto', 'comb'], ['DIESEL', 'Ciclo Diesel', 'comb'], ['TOTMERC', 'Total Mercadorias', 'merc']];
 
 function linha(cod, nome, tipo, m, p, semAno) {
@@ -236,7 +236,7 @@ function escopo(E) {
 
 const escopos = [...ESC.filter(e => e.cod === 'REDE'), ...ESC.filter(e => e.cod !== 'REDE')].map(escopo);
 const rede = escopos.find(e => e.cod === 'REDE');
-const NOME_UNI = { '3': 'SF', '4': 'Sapatão', '5': 'Safyr' };
+const NOME_UNI = { '3': 'SF', '4': 'Sapatão', '5': 'Safyr', '6': 'VPS' };
 const unidades = escopos.filter(e => e.cod !== 'REDE').map(e => {
   const u = { cod: e.cod, nome: NOME_UNI[e.cod] || e.nome };
   if (e.semBaseAno) u.nova = true;
