@@ -104,8 +104,8 @@ const saida = resolve(opt('saida', 'mercado/sapatao.enc.json'));
 const k = chave();
 let atual = { v: 1, unidade: 'm3', meses: {} };
 if (existsSync(saida)) { atual = decifra(JSON.parse(readFileSync(saida, 'utf8')), k); atual.meses ||= {}; }
-/* unidades da rede: código do Argo → nome curto e bandeira (regra do negociacao-compras: 3 e 4 Raízen, 5 Ipiranga) */
-let UNIDADES = atual.unidades || { '3': { nome: 'SF', bandeira: 'Raízen' }, '4': { nome: 'PS', bandeira: 'Raízen' }, '5': { nome: 'AS', bandeira: 'Ipiranga' } };
+/* unidades da rede: código do Argo → nome curto e bandeira (regra do negociacao-compras: 3 e 4 Raízen, 5 Ipiranga, 6 bandeira branca) */
+let UNIDADES = atual.unidades || { '3': { nome: 'SF', bandeira: 'Raízen' }, '4': { nome: 'PS', bandeira: 'Raízen' }, '5': { nome: 'AS', bandeira: 'Ipiranga' }, '6': { nome: 'F6', bandeira: 'Bandeira branca' } };
 const unArg = opt('unidades');
 if (unArg) { UNIDADES = {}; for (const par of unArg.split(',')) { const m = /^\s*(\w+)\s*=\s*([^:]+):(.+)$/.exec(par); if (!m) falha('--unidades: use codigo=Nome:Bandeira,...'); UNIDADES[m[1]] = { nome: m[2].trim(), bandeira: m[3].trim() }; } }
 atual.unidades = UNIDADES;
@@ -188,7 +188,7 @@ for (const [ym, reg] of Object.entries(novos)) {
 }
 atual.v = 1; atual.unidade = 'm3';
 atual.atualizado_em = new Date().toISOString().slice(0, 16);
-atual.fonte = 'Relatório de compra de combustíveis (Argo), unidades 3 e 4 Raízen, 5 Ipiranga; exclui Arla e GNV';
+atual.fonte = 'Relatório de compra de combustíveis (Argo), unidades ' + Object.entries(UNIDADES).map(([u, v]) => `${u} (${v.nome}) ${v.bandeira}`).join(', ') + '; exclui Arla e GNV';
 
 /* conferências: otto = gasolina + etanol; nada negativo */
 for (const [ym, reg] of Object.entries(atual.meses)) for (const [b, v] of Object.entries(reg.band)) {
