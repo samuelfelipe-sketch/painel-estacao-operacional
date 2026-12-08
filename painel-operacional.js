@@ -62,7 +62,7 @@ function rotulos(meta){
 
 /* ---------- estado da interface (sobrevive à re-renderização) ---------- */
 var UI={ fatAberto:{FTOT:true,FCOMB:false,FOTTO:false,FDIESEL:false,FMERC:false,FGRUPO:false}, fatBase:'ano', modoDia:false, ordem:'vol', kAberto:{0:false,1:false,2:false,3:false,4:false} };
-var SIGLA={'3':'SF','4':'PS','5':'AS'}; /* unidades do Argo pelas iniciais */
+var SIGLA={'3':'SF','4':'PS','5':'AS','6':'F6'}; /* unidades do Argo pelas iniciais; 6 = VPS (Filial 6) */
 var S={}; /* funções da renderização corrente */
 
 /* ---------- tooltip ---------- */
