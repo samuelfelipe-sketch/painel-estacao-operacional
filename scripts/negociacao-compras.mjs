@@ -31,7 +31,7 @@ function falha(m) { console.error('ERRO: ' + m); process.exit(1); }
 const saida = opt('saida'); if (!csvs.length || !saida) falha('uso: --csv <arquivo> [--csv ...] --saida <json fora do repositório>.');
 if (resolve(saida).startsWith(resolve('.')) && !resolve(saida).startsWith('/tmp')) falha('--saida precisa apontar para fora do repositório.');
 
-const BANDEIRA = { '3': 'Raízen', '4': 'Raízen', '5': 'Ipiranga' };
+const BANDEIRA = { '3': 'Raízen', '4': 'Raízen', '5': 'Ipiranga', '6': 'Bandeira branca' };
 const EXCLUI = new Set(['ARL', 'GNV']);
 const PRODUTO = { VP: 'GA' };
 function num(s) {

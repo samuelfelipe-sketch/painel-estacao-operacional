@@ -80,7 +80,12 @@ em 04/11, notas que mudam de dia entre 31/10 e 01/11). Por isso o mês anterior 
    reclamar de dia fora da janela (arquivo do último dia não achado), **não usar
    `--forca`**: rodar só com o CSV mais recente e `grava --desde <AAAA-MM do mês corrente>`
    (atualiza o mês em curso e mantém o anterior como está) e dizer isso na resposta.
-   Mantém unidades (SF, PS, AS) e carteiras do GV.
+   Mantém unidades e carteiras do GV. Unidades da rede (mapa `atual.unidades` do cifrado, 08/12/2026):
+   3 SF e 4 PS (Raízen), 5 AS (Ipiranga), 6 F6 (VPS Estância Velha, bandeira branca — em operação
+   desde dez/2026; o CSV de compras do Argo ainda sai filtrado a 3, 4 e 5: quando a unidade 6 entrar
+   na exportação, os volumes dela passam a contar sozinhos). Unidade nova no CSV fora do mapa faz o
+   `mercado-sapatao` reprovar: incluir no `--unidades` (ou no mapa default) e no `BANDEIRA` do
+   `negociacao-compras.mjs`, e cadastrar a área em `mercado/regiao-raio.json`.
 4. Se `git status` mostrar `mercado/sapatao.enc.json` alterado: `git pull --rebase`,
    commit **só desse arquivo** com `chore: atualiza os volumes do Sapatão no Market Share (automático)`
    e push em `main`. Sem mudança, não commitar.

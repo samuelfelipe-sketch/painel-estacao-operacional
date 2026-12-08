@@ -1,5 +1,5 @@
 {
-  "nota": "Raio de concorrência de cada unidade (decisão do Samuel, 12/11/2026): SF e AS 5 km; PS 10 km e o trecho da BR-116 do km 220 ao 250 (PS fica no km 234; o trecho é aproximado pelos postos da BR-116 a até 16 km do PS). CNPJ das unidades = cadastro público da ANP. Coordenadas das unidades: links do Google Maps enviados pelo Samuel (13/11/2026). Concorrentes = lista escolhida pelo Samuel na revisão de 13/11/2026 (riscados = descartados; SF sem EV Comércio, PS sem Carrefour); o raio só aponta posto novo para revisar. AS: corredor da RS-239, 5 km para cada lado. 14/11/2026: AS ganha Posto Rota 239 e Posto Ferrabraz (Sapiranga); PS perde a Comercial Sulina; novos do PS descartados; SF: postos de Portão descartados. AS: os dois Auto Serviço Lindolfo Collor da RS-239 (Ipiranga, fantasia Chafariz) entram. Lista fechada em 14/11/2026.",
+  "nota": "Raio de concorrência de cada unidade (decisão do Samuel, 12/11/2026): SF e AS 5 km; PS 10 km e o trecho da BR-116 do km 220 ao 250 (PS fica no km 234; o trecho é aproximado pelos postos da BR-116 a até 16 km do PS). CNPJ das unidades = cadastro público da ANP. Coordenadas das unidades: links do Google Maps enviados pelo Samuel (13/11/2026). Concorrentes = lista escolhida pelo Samuel na revisão de 13/11/2026 (riscados = descartados; SF sem EV Comércio, PS sem Carrefour); o raio só aponta posto novo para revisar. AS: corredor da RS-239, 5 km para cada lado. 14/11/2026: AS ganha Posto Rota 239 e Posto Ferrabraz (Sapiranga); PS perde a Comercial Sulina; novos do PS descartados; SF: postos de Portão descartados. AS: os dois Auto Serviço Lindolfo Collor da RS-239 (Ipiranga, fantasia Chafariz) entram. Lista fechada em 14/11/2026. Unidade 6 (VPS, Estância Velha/Floresta, bandeira branca) entrou na rede em 08/12/2026: raio urbano de 5 km; lista inicial de concorrentes provisória (postos de Estância Velha da área da SF), a revisar pelo Samuel; a filial da Presidente Lucena (futura unidade 7) é nossa e fica descartada.",
   "uf": "RS",
   "unidades": {
     "3": {
@@ -30,12 +30,6 @@
           "cnpj": "05251142000145",
           "nome": "ABASTECEDORA DE COMBUSTIVEIS ESTANCIA VELHA LTDA",
           "bairro": "Rincao Dos Ilheus",
-          "municipio": "Estancia Velha"
-        },
-        {
-          "cnpj": "27360993000754",
-          "nome": "VPS COMERCIO DE COMBUSTIVEIS LTDA",
-          "bairro": "Floresta",
           "municipio": "Estancia Velha"
         }
       ],
@@ -119,12 +113,6 @@
           "cnpj": "05251142000145",
           "nome": "ABASTECEDORA DE COMBUSTIVEIS ESTANCIA VELHA LTDA",
           "bairro": "Rincao Dos Ilheus",
-          "municipio": "Estancia Velha"
-        },
-        {
-          "cnpj": "27360993000754",
-          "nome": "VPS COMERCIO DE COMBUSTIVEIS LTDA",
-          "bairro": "Floresta",
           "municipio": "Estancia Velha"
         },
         {
@@ -417,6 +405,41 @@
         "km": 5,
         "lateral_km": 0.6
       }
+    },
+    "6": {
+      "cnpj": "27360993000754",
+      "raio_km": 5,
+      "lat": -29.651635,
+      "lon": -51.156595,
+      "descartados": [
+        "27360993000835"
+      ],
+      "concorrentes": [
+        {
+          "cnpj": "62719479000178",
+          "nome": "POSTO RODA MAIS 10 LTDA",
+          "bairro": "Quintas",
+          "municipio": "Estancia Velha"
+        },
+        {
+          "cnpj": "03798177000173",
+          "nome": "QUINTINO E LEAO COMERCIO DE COMBUSTIVEIS LTDA",
+          "bairro": "Uniao",
+          "municipio": "Estancia Velha"
+        },
+        {
+          "cnpj": "07078233000156",
+          "nome": "ESTACAO BRASIL COMBUSTIVEIS LTDA",
+          "bairro": "Bela Vista",
+          "municipio": "Estancia Velha"
+        },
+        {
+          "cnpj": "05251142000145",
+          "nome": "ABASTECEDORA DE COMBUSTIVEIS ESTANCIA VELHA LTDA",
+          "bairro": "Rincao Dos Ilheus",
+          "municipio": "Estancia Velha"
+        }
+      ]
     }
   },
   "municipios_candidatos": [

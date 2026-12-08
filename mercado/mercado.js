@@ -556,7 +556,7 @@
     t.querySelector('tbody').innerHTML = !M ? '<tr><td colspan="7" class="falta">Sem mercado para ' + esc(perLbl(st.mes)) + '.</td></tr>' : us.map(function (u) {
       var b = UNID()[u].bandeira, n = nosDe(meses, [u]), nA = MA ? nosDe(base, [u]) : null;
       var sh = M[b] > 0 && n != null ? n / (M[b] * 1000) * 100 : null, gU = nA > 0 ? cresc(nA, n) : null, gB = MA ? cresc(MA[b], M[b]) : null, gv = naCarteira(b, sh);
-      return '<tr><td><span class="ponto ' + (b === 'Raízen' ? 'r' : 'i') + '"></span>' + esc(UNID()[u].nome) + ' <small class="falta">' + esc(b) + '</small></td><td class="num">' + num(n, 0) + '</td><td class="num">' + pct(sh) + '</td><td class="num mo">' + (gv != null ? pct(gv) : traco()) + '</td><td class="num">' + (gU == null && MA && n > 0 ? '<span class="falta">nova</span>' : fmtVar(gU)) + '</td><td class="num">' + fmtVar(gB) + '</td><td class="num">' + fmtDif(gU != null && gB != null ? gU - gB : null) + '</td></tr>';
+      return '<tr><td><span class="ponto ' + (b === 'Raízen' ? 'r' : b === 'Ipiranga' ? 'i' : 's') + '"></span>' + esc(UNID()[u].nome) + ' <small class="falta">' + esc(b) + '</small></td><td class="num">' + num(n, 0) + '</td><td class="num">' + pct(sh) + '</td><td class="num mo">' + (gv != null ? pct(gv) : traco()) + '</td><td class="num">' + (gU == null && MA && n > 0 ? '<span class="falta">nova</span>' : fmtVar(gU)) + '</td><td class="num">' + fmtVar(gB) + '</td><td class="num">' + fmtDif(gU != null && gB != null ? gU - gB : null) + '</td></tr>';
     }).join('');
     /* quem vende para os postos do RS */
     el('n-band').textContent = 'Mil m³ em ' + perLbl(st.mes) + '. Traço laranja = Sapatão na bandeira.';
