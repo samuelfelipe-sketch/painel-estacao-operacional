@@ -110,6 +110,11 @@ footer i{font-family:'Fraunces',serif;font-weight:600;color:var(--verde)}
       <div class="d">Previsto &times; realizado do grupo.</div>
       <span class="go">Entrar →</span>
     </a>
+    <a class="card" href="dre/">
+      <div class="t">DRE &#128274;</div>
+      <div class="d">Resultado do grupo e de cada empresa.</div>
+      <span class="go">Entrar →</span>
+    </a>
     <a class="card" href="negociacao/">
       <div class="t">Negociação de Preços &#128274;</div>
       <div class="d">Alavancas e alvos com as bandeiras.</div>
@@ -160,7 +165,7 @@ function pinta(){
    logado, só esmaece o painel sem permissão (Método Reborn é sempre aberto) */
 function aplicaAcessoCards(){
   const logado=!!(A&&A.user);
-  [['roadmap/guia.html','roadmap'],['estrategia/','pe'],['fluxo/','fluxo'],['negociacao/','negociacao'],['painel-operacional.html','operacional'],['configuracoes/','config']].forEach(function(par){
+  [['roadmap/guia.html','roadmap'],['estrategia/','pe'],['fluxo/','fluxo'],['dre/','dre'],['negociacao/','negociacao'],['mercado/','mercado'],['painel-operacional.html','operacional'],['configuracoes/','config']].forEach(function(par){
     const card=document.querySelector('a.card[href="'+par[0]+'"]');
     if(!card)return;
     const sem=!logado||(par[1]!=='config'&&!A.temAcesso(par[1]));
