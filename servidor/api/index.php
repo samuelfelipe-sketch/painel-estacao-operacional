@@ -314,6 +314,7 @@ function podeLer(array $u, string $p): bool {
     if (strpos($p, 'fluxo/') === 0) return perm($u, 'fluxo') !== 'nao';
     if (strpos($p, 'negociacao/') === 0) return perm($u, 'negociacao') !== 'nao';
     if (strpos($p, 'mercado/') === 0) return perm($u, 'mercado') !== 'nao';
+    if (strpos($p, 'dre/') === 0) return perm($u, 'dre') !== 'nao'; /* DRE gerencial: só quem o admin liberar */
     if ($p === 'operacional-conteudo.json' || $p === 'operacional-historico.json' || strpos($p, 'operacional-meses/') === 0) return perm($u, 'operacional') !== 'nao'; /* dados do mês, histórico mensal e meses arquivados do Vendas */
     return false;
 }
