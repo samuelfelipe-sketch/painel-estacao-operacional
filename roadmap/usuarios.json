@@ -65,7 +65,8 @@
     "fluxo": "le",
     "operacional": "le",
     "negociacao": "le",
-    "mercado": "le"
+    "mercado": "le",
+    "dre": "le"
    },
    "kdf": {
     "alg": "pbkdf2-sha256",
