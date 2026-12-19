@@ -40,7 +40,7 @@ import { leiturasDoTranscript, transcriptMaisNovo } from './fluxo-leituras.mjs';
 export const ARQ_CONF = 'fluxo/conferencia.enc.json';
 const r2 = n => Math.round(n * 100) / 100;
 const CNPJ_EMP = { '91424135': 'siss', '13047383': 'sf', '43510250': 'ps', '47857489': 'as', '36667966': 'st', '62681375': 'ss' };
-const EMP_NOME = { ps: 'Posto Sapatão', sf: 'SF', as: 'Safyr', siss: 'Siss', st: 'Transportes', ss: 'Serviços' };
+const EMP_NOME = { ps: 'Un4', sf: 'Un3', as: 'Un5', siss: 'Siss', st: 'Transportes', ss: 'Serviços' };
 const META = 0.9;
 
 /* ---------- datas ---------- */

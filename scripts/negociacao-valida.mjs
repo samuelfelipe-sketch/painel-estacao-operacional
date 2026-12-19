@@ -43,6 +43,10 @@ item('tema claro fixo (color-scheme:light)', /color-scheme\s*:\s*light/.test(htm
 const LIMITE_TOTAL = 8000, LIMITE_BLOCO = 140; /* apertados em 16/11/2026 (eram 9.000 e 220): revisão de texto de todos os painéis */
 const corpoTexto = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, '');
 item('sem histórico de leituras na página ("leitura anterior", "revisão anterior")', !/(leitura|revisão) anterior/i.test(corpoTexto));
+/* unidades pelo código (decisão do Samuel, 19/12/2026): Un3 (ex-SF), Un4 (ex-Posto Sapatão), Un5 (ex-Safyr), Un6, Un7 */
+const textoVis = corpoTexto.replace(/<[^>]+>/g, ' ').replace(/Estação Sapatão/g, '');
+const nomesVelhos = (textoVis.match(/\b(SF|PS|AS|F6|Safyr)\b|Sapatão/g) || []).length;
+item('unidades pelo código Un3…Un7 (sem SF, PS, AS, Sapatão ou Safyr)', nomesVelhos === 0, true, nomesVelhos ? nomesVelhos + ' nome(s) antigo(s)' : '');
 
 /* ---- datas: nenhuma data DD/MM/AAAA no futuro ---- */
 const hoje = new Date(); hoje.setHours(23, 59, 59, 999);

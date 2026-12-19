@@ -267,7 +267,7 @@ function mostra(){
   el('carregando').hidden=true; el('app').hidden=false;
   if(abriu){ if(window.renderDRE)window.renderDRE(DADOS); return; }
   abriu=true;
-  var s=document.createElement('script');s.src='dre.js?v=1';document.body.appendChild(s);
+  var s=document.createElement('script');s.src='dre.js?v=2';document.body.appendChild(s);
 }
 function ehAdmin(){var A=window.sapataoAuth;return !!(A&&A.user&&A.user.admin);}
 function estado(titulo,msg){

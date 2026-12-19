@@ -62,7 +62,8 @@ function rotulos(meta){
 
 /* ---------- estado da interface (sobrevive à re-renderização) ---------- */
 var UI={ fatAberto:{FTOT:true,FCOMB:false,FOTTO:false,FDIESEL:false,FMERC:false,FGRUPO:false}, fatBase:'ano', modoDia:false, ordem:'vol', kAberto:{0:false,1:false,2:false,3:false,4:false} };
-var SIGLA={'3':'SF','4':'PS','5':'AS','6':'F6'}; /* unidades do Argo pelas iniciais; 6 = VPS (Filial 6) */
+var SIGLA={'3':'Un3','4':'Un4','5':'Un5','6':'Un6','7':'Un7'}; /* unidades pelo código do Argo (19/12/2026; eram SF, PS, AS, F6) */
+function nomeUn(u){ return SIGLA[u.cod]||u.nome||('Unidade '+u.cod); }
 var S={}; /* funções da renderização corrente */
 
 /* ---------- tooltip ---------- */
@@ -690,7 +691,7 @@ if(byId('reads')) byId('reads').innerHTML=reads.map(function(r){ /* seção Leit
       var soma=0;
       porUnidade='<tr class="grp"><td colspan="3">Por unidade</td></tr>'+unis.map(function(u){
         var v=u.recA-u[kr]; soma+=v;
-        var nome=esc(u.nome||('Unidade '+u.cod))+(u.nova?'<span class="tagnova">nova</span>':'');
+        var nome=esc(nomeUn(u))+(u.nova?'<span class="tagnova">nova</span>':'');
         return linhaDt(nome,v,t);
       }).join('');
       if(Math.abs(soma-t)>Math.max(1,Math.abs(t)*0.005)) porUnidade+=linhaDt('Diferença (ajuste)',t-soma,t);
@@ -705,7 +706,7 @@ if(byId('reads')) byId('reads').innerHTML=reads.map(function(r){ /* seção Leit
     '<p class="decnota"><b>Volume</b>: litros a mais avaliados ao preço do período anterior · '+
     '<b>Preço</b>: variação do R$/litro aplicada ao volume atual · '+
     '<b>Mix</b>: deslocamento entre combustíveis de preços diferentes. Os efeitos somam exatamente o acréscimo.'+
-    (UNIS.length?' <b>Por unidade</b>: o mesmo acréscimo repartido entre as unidades da rede'+(novas.length?' — '+novas.map(function(u){return esc(u.nome||('Unidade '+u.cod));}).join(', ')+' entra inteira contra o período em que ainda não existia':'')+'.':'')+
+    (UNIS.length?' <b>Por unidade</b>: o mesmo acréscimo repartido entre as unidades da rede'+(novas.length?' — '+novas.map(function(u){return esc(nomeUn(u));}).join(', ')+' entra inteira contra o período em que ainda não existia':'')+'.':'')+
     '</p>';
 })();
 

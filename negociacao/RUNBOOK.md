@@ -45,6 +45,7 @@ A ferramenta é a **cola de mesa** para argumentar com a Raízen e a Ipiranga: s
 - **03 / 04** (`#impacto`, `#consolidado`): gráfico e tabela com movimento em poucas palavras.
 - **05 · Compras** (`#compras2026`): 3 cartões, gráfico, tabela por mês e por produto, uma linha de fonte. Sem parágrafos de conferência.
 - **06 · Margens** (`#margens`): margem por produto nas últimas leituras do BI, uma coluna "Para a mesa".
+- **Unidades pelo código** (19/12/2026): Un3 (ex-SF), Un4 (ex-Posto Sapatão), Un5 (ex-Safyr), Un6 e Un7. Nunca SF, PS, AS, "Sapatão" (fora o logo "Estação Sapatão") ou Safyr — a validação barra.
 - A leitura nova **substitui** a anterior. Proibido "leitura anterior", "revisão anterior" ou cadeia de leituras na página. Data da fonte entre parênteses basta ("BI 27/10", "NFs 29–31/10").
 - A validação barra: texto visível acima de 8.000 caracteres, qualquer bloco acima de 140 caracteres e a expressão "leitura/revisão anterior" (limites apertados em 16/11/2026, na revisão de texto de todos os painéis; eram 9.000 e 220).
 - **Uma linha = o pedido + UM argumento** (o mais forte, com número e data). Nada de sequência de preços dia a dia ("5,13 → 5,22 → 5,26": fica só o primeiro e o último), de valor entre parênteses que repete o que já está dito, nem de nota de conferência ("reconferido em", "período não informado") — isso é do diário.

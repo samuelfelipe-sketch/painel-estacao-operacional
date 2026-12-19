@@ -14,6 +14,9 @@
   var M = null, ANOS = [], ANO0 = 0, EMPS = [], NOMES = {};
   var S = { ano: 0, emp: 'Grupo', aba: 'mensal', abertos: {}, graf: '', linha: '', ic: '', busca: '', todas: false };
   function el(i) { return document.getElementById(i); }
+  /* unidades pelo código (19/12/2026): PS → Un4, SF → Un3, AS → Un5 — só na tela; a planilha segue com as siglas */
+  var UNC = { PS: 'Un4', SF: 'Un3', AS: 'Un5' };
+  function un(s) { return String(s == null ? '' : s).replace(/\b(PS|SF|AS)\b/g, function (m) { return UNC[m]; }); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   /* ------------------------------------------------------------ formatos */
@@ -63,8 +66,8 @@
     ANOS.sort(function (a, b) { return b - a; });
     EMPS = []; NOMES = { Grupo: 'Grupo consolidado' };
     var ge = M.abas['Grupo Empresas'];
-    if (ge) ge.cab.forEach(function (c) { var cod = c.split(' ')[0]; if (M.abas[cod] && EMPS.indexOf(cod) < 0) { EMPS.push(cod); NOMES[cod] = c; } });
-    ['PS', 'SF', 'AS', 'ST', 'Siss'].forEach(function (cod) { if (EMPS.indexOf(cod) < 0 && ANOS.some(function (a) { return aba(cod, a); })) { EMPS.push(cod); NOMES[cod] = cod; } });
+    if (ge) ge.cab.forEach(function (c) { var cod = c.split(' ')[0]; if (M.abas[cod] && EMPS.indexOf(cod) < 0) { EMPS.push(cod); NOMES[cod] = un(c); } });
+    ['PS', 'SF', 'AS', 'ST', 'Siss'].forEach(function (cod) { if (EMPS.indexOf(cod) < 0 && ANOS.some(function (a) { return aba(cod, a); })) { EMPS.push(cod); NOMES[cod] = un(cod); } });
     if (ANOS.indexOf(S.ano) < 0) S.ano = ANO0;
     if (S.emp !== 'Grupo' && EMPS.indexOf(S.emp) < 0) S.emp = 'Grupo';
   }
@@ -78,8 +81,8 @@
     var tcs = cols.map(function (i, k) { return tipoCol(o.tipos ? o.tipos[k] : T.cab[i]); });
     var marca = cols.map(function (i) { var c = T.cab[i] || ''; return /\*\s*$/.test(c) ? ' parc' : /proj/i.test(c) ? ' proj' : ''; });
     var h = '<table class="dre"><thead>';
-    if (o.grupos) { h += '<tr><th></th>' + o.grupos.map(function (g) { return '<th class="g" colspan="' + g.n + '">' + esc(g.t) + '</th>'; }).join('') + '</tr>'; }
-    h += '<tr><th>' + esc(o.primeira || 'DRE gerencial') + '</th>' + cab.map(function (c, k) { return '<th class="' + (o.ini && o.ini[k] ? 'ini' : '') + marca[k] + '">' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    if (o.grupos) { h += '<tr><th></th>' + o.grupos.map(function (g) { return '<th class="g" colspan="' + g.n + '">' + esc(un(g.t)) + '</th>'; }).join('') + '</tr>'; }
+    h += '<tr><th>' + esc(o.primeira || 'DRE gerencial') + '</th>' + cab.map(function (c, k) { return '<th class="' + (o.ini && o.ini[k] ? 'ini' : '') + marca[k] + '">' + esc(un(c)) + '</th>'; }).join('') + '</tr></thead><tbody>';
     var ls = T.linhas, pai = '';
     ls.forEach(function (L, i) {
       var prox = ls[i + 1];
@@ -119,7 +122,7 @@
   var ABAS = [['mensal', 'Mês a mês'], ['empresas', 'Por empresa'], ['comparativo', ''], ['resumo', 'Totalizadores'], ['inter', 'Intercompany'], ['contas', 'Contas'], ['criterios', 'Critérios']];
   function topo() {
     seg('segAno', ANOS.map(function (a) { return { v: a, r: String(a) }; }), S.ano, function (v) { S.ano = +v; if (S.emp !== 'Grupo' && !aba(S.emp, S.ano)) S.emp = 'Grupo'; S.todas = false; desenha(); });
-    seg('segEmp', [{ v: 'Grupo', r: 'Grupo', t: 'Grupo consolidado, sem as transações entre empresas' }].concat(EMPS.map(function (e) { return { v: e, r: e, t: NOMES[e], off: !aba(e, S.ano) }; })), S.emp, function (v) { S.emp = v; S.todas = false; desenha(); });
+    seg('segEmp', [{ v: 'Grupo', r: 'Grupo', t: 'Grupo consolidado, sem as transações entre empresas' }].concat(EMPS.map(function (e) { return { v: e, r: un(e), t: NOMES[e], off: !aba(e, S.ano) }; })), S.emp, function (v) { S.emp = v; S.todas = false; desenha(); });
     var comp = ANOS.length > 1 ? ANOS[1] + ' × ' + ANOS[0] : '';
     el('abas').innerHTML = ABAS.filter(function (a) { return (a[0] !== 'comparativo' || (M.abas.Comparativo && comp)) && (a[0] !== 'resumo' || M.abas.Totalizadores); }).map(function (a) {
       return '<button type="button" data-aba="' + a[0] + '" aria-selected="' + (S.aba === a[0]) + '">' + esc(a[0] === 'comparativo' ? comp : a[1]) + '</button>';
@@ -288,7 +291,7 @@
     h += '<tr class="tot"><td>' + f.length + ' conta' + (f.length === 1 ? '' : 's') + '</td><td></td><td></td>' + soma.map(function (v, i) { return '<td class="num' + marca[i] + '">' + fVal(v, 'rs') + '</td>'; }).join('') + '<td class="num dest">' + fVal(tot, 'rs') + '</td></tr>';
     mostra.forEach(function (L) {
       var nome = L[4] || L[3].split(' > ').pop() || L[2], onde = [L[2], L[4] ? L[3].split(' > ').pop() : ''].filter(Boolean).join(' · ');
-      h += '<tr><td title="' + esc(L[3]) + '">' + esc(nome) + (onde && onde !== nome ? '<br><small style="color:var(--tinta-fraca)">' + esc(onde) + '</small>' : '') + '</td><td>' + esc(L[0]) + '</td><td>' + esc(L[5]) + (L[6] ? ' <small style="color:var(--laranja-escuro)">· ' + esc(L[6]) + '</small>' : '') + '</td>'
+      h += '<tr><td title="' + esc(L[3]) + '">' + esc(nome) + (onde && onde !== nome ? '<br><small style="color:var(--tinta-fraca)">' + esc(onde) + '</small>' : '') + '</td><td>' + esc(un(L[0])) + '</td><td>' + esc(L[5]) + (L[6] ? ' <small style="color:var(--laranja-escuro)">· ' + esc(L[6]) + '</small>' : '') + '</td>'
         + L[7].map(function (v, i) { return '<td class="num' + marca[i] + '"' + (marca[i] === ' proj' && L[9] ? ' title="' + esc(L[9]) + '"' : '') + '>' + (v ? fVal(v, 'rs') : '') + '</td>'; }).join('') + '<td class="num dest">' + fVal(L[8], 'rs') + '</td></tr>';
     });
     el('xContas').innerHTML = h + '</tbody></table>';

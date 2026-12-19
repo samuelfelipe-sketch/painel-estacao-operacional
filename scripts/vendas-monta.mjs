@@ -236,7 +236,7 @@ function escopo(E) {
 
 const escopos = [...ESC.filter(e => e.cod === 'REDE'), ...ESC.filter(e => e.cod !== 'REDE')].map(escopo);
 const rede = escopos.find(e => e.cod === 'REDE');
-const NOME_UNI = { '3': 'SF', '4': 'Sapatão', '5': 'Safyr', '6': 'VPS' };
+const NOME_UNI = { '3': 'Un3', '4': 'Un4', '5': 'Un5', '6': 'Un6', '7': 'Un7' }; /* nomes pelo código desde 19/12/2026 */
 const unidades = escopos.filter(e => e.cod !== 'REDE').map(e => {
   const u = { cod: e.cod, nome: NOME_UNI[e.cod] || e.nome };
   if (e.semBaseAno) u.nova = true;
