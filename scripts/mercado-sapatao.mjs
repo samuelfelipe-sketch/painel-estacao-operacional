@@ -105,7 +105,7 @@ const k = chave();
 let atual = { v: 1, unidade: 'm3', meses: {} };
 if (existsSync(saida)) { atual = decifra(JSON.parse(readFileSync(saida, 'utf8')), k); atual.meses ||= {}; }
 /* unidades da rede: código do Argo → nome curto e bandeira (regra do negociacao-compras: 3 e 4 Raízen, 5 Ipiranga, 6 bandeira branca) */
-let UNIDADES = atual.unidades || { '3': { nome: 'SF', bandeira: 'Raízen' }, '4': { nome: 'PS', bandeira: 'Raízen' }, '5': { nome: 'AS', bandeira: 'Ipiranga' }, '6': { nome: 'F6', bandeira: 'Bandeira branca' } };
+let UNIDADES = atual.unidades || { '3': { nome: 'Un3', bandeira: 'Raízen' }, '4': { nome: 'Un4', bandeira: 'Raízen' }, '5': { nome: 'Un5', bandeira: 'Ipiranga' }, '6': { nome: 'Un6', bandeira: 'Bandeira branca' }, '7': { nome: 'Un7', bandeira: 'Rodoil' } };
 const unArg = opt('unidades');
 if (unArg) { UNIDADES = {}; for (const par of unArg.split(',')) { const m = /^\s*(\w+)\s*=\s*([^:]+):(.+)$/.exec(par); if (!m) falha('--unidades: use codigo=Nome:Bandeira,...'); UNIDADES[m[1]] = { nome: m[2].trim(), bandeira: m[3].trim() }; } }
 atual.unidades = UNIDADES;
