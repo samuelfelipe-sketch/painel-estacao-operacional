@@ -155,8 +155,6 @@ var VS_ANT='vs '+R.ant, VS_ANO='vs '+R.ano;
 Array.prototype.forEach.call(document.querySelectorAll('[data-r]'), function(el){ var v=R[el.getAttribute('data-r')]; if(v!=null) el.textContent=v; });
 byId('fAno').textContent='Δ '+VS_ANO; byId('fMes').textContent='Δ '+VS_ANT;
 byId('fatEyebrow').textContent='Faturamento total · projeção '+R.curN+'/'+R.curAno+(F.FGRUPO?' · grupo':'');
-byId('railNota').textContent='Traço = onde a meta deveria estar no '+D.meta.dias_dec+'º dia ('+Math.round(D.meta.dias_dec/D.meta.dias_mes*100)+'% do mês).';
-byId('railNota').title='A barra mostra o acumulado do mês; o percentual compara o acumulado com a meta proporcional ao dia.';
 byId('volNota').textContent='Projeção do mês contra '+R.antL+' e '+R.anoL+' fechados.';
 byId('volNota').title='Projeção linear: acumulado ÷ '+D.meta.dias_dec+' × '+D.meta.dias_mes+'.';
 byId('lgNota').textContent = D.meta.dias_ant!==D.meta.dias_mes
@@ -179,10 +177,10 @@ var kpis=[
   sub:'combustíveis '+brlCurto(FC.recA)+' + mercadorias '+brlCurto(FM.recA)+(F.FGRUPO?(F.FGRUPO.empresas||[]).map(function(c){ return ' + '+F[c].sig+' '+brlCurto(F[c].recA); }).join(''):''),
   d:[[VS_ANT,FT.vAnt],[VS_ANO,FT.vAno]]},
  {lbl:'Volume combustíveis · projeção', big:nf0.format(totComb.proj), unit:'L',
-  sub:nf0.format(totComb.acum)+' L acumulados · meta '+nf0.format(totComb.meta)+' L',
+  sub:nf0.format(totComb.acum)+' L acumulados',
   d:[[VS_ANT,totComb.difAnt],[VS_ANO,totComb.difAno]]},
  {lbl:'Mercadorias · projeção', big:'R$ '+nf0.format(totMerc.proj), unit:'',
-  sub:'R$ '+nf0.format(totMerc.acum)+' acumulados · meta R$ '+nf0.format(totMerc.meta),
+  sub:'R$ '+nf0.format(totMerc.acum)+' acumulados',
   d:[[VS_ANT,totMerc.difAnt],[VS_ANO,totMerc.difAno]]},
  {lbl:'Margem bruta total · projeção', big:'R$ '+nf0.format(margTotProj), unit:'',
   sub:'combustíveis '+brlCurto(totComb.mrsProj)+' + mercadorias '+brlCurto(totMerc.mrsProj),
@@ -197,11 +195,12 @@ var UNIS=(D.escopos||[]).filter(function(e){ return e.cod!=='REDE'; }).map(funct
   return {sig:SIGLA[e.cod]||e.cod, semAno:!!e.semBaseAno, c:b.TOTCOMB, m:b.TOTMERC, f:e.fat&&e.fat.FTOT};
 }).filter(function(u){ return u.c&&u.m&&u.f; }).sort(function(a,b){ return a.sig<b.sig?-1:1; });
 function var_(a,b){ return (isFinite(a)&&isFinite(b)&&b)?(a/b-1)*100:NaN; }
-function pMeta(v,m){ return m>0?nf0.format(v/m*100)+'% meta':''; }
+/* visão de meta retirada do painel em 22/12/2026 (pedido do Samuel): volume e mercadorias mostram a fatia da rede */
+function pRede(v,t){ return t>0?nf0.format(v/t*100)+'% rede':''; }
 var KUN=[
  function(u){ return {v:brlCurto(u.f.recA), s:nf0.format(u.f.recA/FT.recA*100)+'% rede', a:u.f.vAnt, y:u.f.vAno}; },
- function(u){ return {v:nf0.format(u.c.proj/1e3)+'<small>mil L</small>', s:pMeta(u.c.proj,u.c.meta), a:u.c.difAnt, y:u.c.difAno}; },
- function(u){ return {v:brlCurto(u.m.proj), s:pMeta(u.m.proj,u.m.meta), a:u.m.difAnt, y:u.m.difAno}; },
+ function(u){ return {v:nf0.format(u.c.proj/1e3)+'<small>mil L</small>', s:pRede(u.c.proj,totComb.proj), a:u.c.difAnt, y:u.c.difAno}; },
+ function(u){ return {v:brlCurto(u.m.proj), s:pRede(u.m.proj,totMerc.proj), a:u.m.difAnt, y:u.m.difAno}; },
  function(u){ var p=u.c.mrsProj+u.m.mrsProj; return {v:brlCurto(p), s:nf0.format(p/margTotProj*100)+'% rede', a:var_(p,u.c.mrsAnt+u.m.mrsAnt), y:var_(p,u.c.mrsAno+u.m.mrsAno)}; },
  function(u){ return {v:nf3.format(u.c.muA)+'<small>R$/L</small>', s:UI.fatBase==='ano'?(u.semAno?'':R.ano+' '+nf3.format(u.c.muC)):R.ant+' '+nf3.format(u.c.muB), a:var_(u.c.muA,u.c.muB), y:var_(u.c.muA,u.c.muC)}; }
 ];
@@ -226,24 +225,7 @@ function drawKpis(){
 }
 S.drawKpis=drawKpis; drawKpis();
 
-/* ---------- meta rail ---------- */
 var FRAC = D.meta.dias_dec / D.meta.dias_mes;
-var railItems=[
- {cod:'TOTCOMB', nome:'Total combustíveis', un:'L'},
- {cod:'TOTMERC', nome:'Total mercadorias', un:'R$'},
- {cod:'LOJA',    nome:'Loja de conveniência', un:'R$'},
- {cod:'AUTO',    nome:'Produtos automotivos', un:'R$'}
-];
-byId('rail').innerHTML = railItems.map(function(it){
-  var l=byCod[it.cod], prog=l.meta>0?l.acum/l.meta:0, cls=l.pctMeta>=0?'good':'bad';
-  var w=Math.min(prog,1)*100;
-  return '<div class="railcell"><div class="railtop"><span class="railname">'+it.nome+
-   '</span><span class="railpct num" style="color:var(--'+cls+')">'+(l.metaOk?pct(l.pctMeta):'—')+'</span></div>'+
-   '<div class="railval num">'+(it.un==='R$'?'R$ ':'')+nf0.format(l.acum)+(it.un==='L'?' L':'')+
-   ' de '+(it.un==='R$'?'R$ ':'')+nf0.format(l.meta)+'</div>'+
-   '<div class="track"><div class="fill" style="width:'+w.toFixed(1)+'%;background:var(--'+cls+')"></div>'+
-   '<div class="tick" style="left:'+(FRAC*100).toFixed(1)+'%"></div></div></div>';
-}).join('');
 
 /* ---------- faturamento ---------- */
 function fD(f){ return UI.fatBase==='ano'? f.dAno : f.dAnt; }
@@ -528,7 +510,7 @@ function drawQuad(){
 /* ---------- tabela ---------- */
 function drawTbl(){
   var t=byId('tbl');
-  var cols=['Linha','Acum.','Projeção','% meta','vs '+R.ant.split('/')[0],'ritmo/d',VS_ANO,'Marg. un.',R.ant,R.ano,'Margem R$','Δ vs '+R.ant.split('/')[0]];
+  var cols=['Linha','Acum.','Projeção','vs '+R.ant.split('/')[0],'ritmo/d',VS_ANO,'Marg. un.',R.ant,R.ano,'Margem R$','Δ vs '+R.ant.split('/')[0]];
   t.tHead.innerHTML='<tr>'+cols.map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr>';
   var linhas=LIN.slice().sort(function(a,b){
     if(UI.ordem==='mar') return b.dMrs-a.dMrs;
@@ -545,7 +527,6 @@ function drawTbl(){
     return '<tr'+(isGrp?' class="grp'+(extra?' '+extra:'')+'"':'')+'><td><span class="code">'+l.cod+'</span>'+esc(l.nome)+'</td>'+
       '<td class="n">'+un+nf0.format(l.acum)+'</td>'+
       '<td class="n"><b>'+un+nf0.format(l.proj)+'</b></td>'+
-      '<td class="n">'+(l.metaOk?c(l.pctMeta):(l.meta>0?'<span style="color:var(--warn);font-weight:600" title="meta cadastrada como '+esc(l.meta)+' (percentual de mix) no lugar dos litros">meta inválida</span>':'<span style="color:var(--ink3)">—</span>'))+'</td>'+
       '<td class="n">'+c(l.difAnt)+'</td>'+
       '<td class="n">'+c(l.vrdAnt)+'</td>'+
       '<td class="n">'+c(l.difAno)+'</td>'+

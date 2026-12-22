@@ -174,6 +174,8 @@ Conferência obrigatória a cada mês: Otto + Diesel = Combustíveis; Combustív
 ## 4. Inconsistências do Argo — tratadas, não escondidas
 
 ### 4.1 Meta do V-Power cadastrada errada
+> Desde 22/12/2026 o painel não mostra mais a visão de meta (faixa de metas, coluna "% meta", meta nos cartões). `meta` e `pctMeta` continuam no JSON, sem uso na tela. O `vendas-monta.mjs` emenda o "% META" que o PDF quebra em várias linhas.
+
 O campo de meta de volume da sigla VP recebeu o **percentual de mix**, não os litros. Por isso o relatório imprime um "% meta" absurdo, com centenas de milhares por cento. O mesmo aconteceu no mês anterior.
 
 **Tratamento:** o painel considera meta válida só acima de 1.000 (`metaOk`) e mostra **"meta inválida"** em vez do percentual. A correção é no cadastro do Argo, não no código.

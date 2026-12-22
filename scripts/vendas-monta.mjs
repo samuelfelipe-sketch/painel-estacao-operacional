@@ -96,6 +96,8 @@ function linhasDaTabela(seg, rotulos, esperado) {
     const t = toks[i];
     const ehRotuloNumerado = /^\d$/.test(t) && toks[i + 1] === '-';
     if (NUM.test(t) && !ehRotuloNumerado) { nums.push(t); }
+    /* número largo quebrado ANTES da vírgula ("1.005.262 ,61" — % META absurdo de meta mal cadastrada): emenda no anterior */
+    else if (/^,\d{1,2}$/.test(t) && nums.length && !nums[nums.length - 1].includes(',')) { nums[nums.length - 1] += t; }
     else { if (nums.length) fecha(); palavras.push(t); }
   }
   fecha();
