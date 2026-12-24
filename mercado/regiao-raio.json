@@ -1,5 +1,5 @@
 {
-  "nota": "Raio de concorrência de cada unidade (decisão do Samuel, 12/11/2026): SF e AS 5 km; PS 10 km e o trecho da BR-116 do km 220 ao 250 (PS fica no km 234; o trecho é aproximado pelos postos da BR-116 a até 16 km do PS). CNPJ das unidades = cadastro público da ANP. Coordenadas das unidades: links do Google Maps enviados pelo Samuel (13/11/2026). Concorrentes = lista escolhida pelo Samuel na revisão de 13/11/2026 (riscados = descartados; SF sem EV Comércio, PS sem Carrefour); o raio só aponta posto novo para revisar. AS: corredor da RS-239, 5 km para cada lado. 14/11/2026: AS ganha Posto Rota 239 e Posto Ferrabraz (Sapiranga); PS perde a Comercial Sulina; novos do PS descartados; SF: postos de Portão descartados. AS: os dois Auto Serviço Lindolfo Collor da RS-239 (Ipiranga, fantasia Chafariz) entram. Lista fechada em 14/11/2026. Unidade 6 (VPS, Estância Velha/Floresta, bandeira branca) entrou na rede em 08/12/2026: raio urbano de 5 km; lista inicial de concorrentes provisória (postos de Estância Velha da área da SF), a revisar pelo Samuel; a filial da Presidente Lucena é nossa e fica descartada. Unidade 7 (VPS, Estância Velha/Encosta do Sol, Rua Presidente Lucena) entrou na rede em 19/12/2026: raio urbano de 5 km; lista inicial provisória = a mesma da unidade 6, a revisar pelo Samuel. Nomes das unidades desde 19/12/2026: Un3 (ex-SF), Un4 (ex-PS), Un5 (ex-AS), Un6, Un7.",
+  "nota": "Raio de concorrência de cada unidade (decisão do Samuel, 12/11/2026): SF e AS 5 km; PS 10 km e o trecho da BR-116 do km 220 ao 250 (PS fica no km 234; o trecho é aproximado pelos postos da BR-116 a até 16 km do PS). CNPJ das unidades = cadastro público da ANP. Coordenadas das unidades: links do Google Maps enviados pelo Samuel (13/11/2026). Concorrentes = lista escolhida pelo Samuel na revisão de 13/11/2026 (riscados = descartados; SF sem EV Comércio, PS sem Carrefour); o raio só aponta posto novo para revisar. AS: corredor da RS-239, 5 km para cada lado. 14/11/2026: AS ganha Posto Rota 239 e Posto Ferrabraz (Sapiranga); PS perde a Comercial Sulina; novos do PS descartados; SF: postos de Portão descartados. AS: os dois Auto Serviço Lindolfo Collor da RS-239 (Ipiranga, fantasia Chafariz) entram. Lista fechada em 14/11/2026. Unidade 6 (VPS, Estância Velha/Floresta, bandeira branca) entrou na rede em 08/12/2026: raio urbano de 5 km; lista inicial de concorrentes provisória (postos de Estância Velha da área da SF), a revisar pelo Samuel; a filial da Presidente Lucena é nossa e fica descartada. Unidade 7 (VPS, Estância Velha/Encosta do Sol, Rua Presidente Lucena) entrou na rede em 19/12/2026: raio urbano de 5 km; lista inicial provisória = a mesma da unidade 6, a revisar pelo Samuel. Nomes das unidades desde 19/12/2026: Un3 (ex-SF), Un4 (ex-PS), Un5 (ex-AS), Un6, Un7. Revisão de 24/12/2026 (planilha do Samuel): listas de todas as unidades conferidas; Un6 e Un7 deixam de ser provisórias.",
   "uf": "RS",
   "unidades": {
     "3": {
@@ -15,21 +15,39 @@
           "municipio": "Estancia Velha"
         },
         {
-          "cnpj": "03798177000173",
-          "nome": "QUINTINO E LEAO COMERCIO DE COMBUSTIVEIS LTDA",
-          "bairro": "Uniao",
-          "municipio": "Estancia Velha"
-        },
-        {
           "cnpj": "07078233000156",
           "nome": "ESTACAO BRASIL COMBUSTIVEIS LTDA",
           "bairro": "Bela Vista",
           "municipio": "Estancia Velha"
         },
         {
+          "cnpj": "03798177000173",
+          "nome": "QUINTINO E LEAO COMERCIO DE COMBUSTIVEIS LTDA",
+          "bairro": "Uniao",
+          "municipio": "Estancia Velha"
+        },
+        {
           "cnpj": "05251142000145",
           "nome": "ABASTECEDORA DE COMBUSTIVEIS ESTANCIA VELHA LTDA",
           "bairro": "Rincao Dos Ilheus",
+          "municipio": "Estancia Velha"
+        },
+        {
+          "cnpj": "91789750000654",
+          "nome": "A. J. KOCH LTDA",
+          "bairro": "Rosas",
+          "municipio": "Estancia Velha"
+        },
+        {
+          "cnpj": "89719736000128",
+          "nome": "MECANICA WINTER LTDA",
+          "bairro": "Centro",
+          "municipio": "Estancia Velha"
+        },
+        {
+          "cnpj": "40051667000138",
+          "nome": "POSTO MONTE ALPHA COMERCIO DE COMBUSTIVEIS LTDA",
+          "bairro": "Centro",
           "municipio": "Estancia Velha"
         }
       ],
@@ -47,14 +65,12 @@
         "26254757002300",
         "27360993000835",
         "38824625002607",
-        "40051667000138",
         "42641390000129",
         "42715155000154",
         "49423194000127",
         "49454070000109",
         "50406468000159",
         "65955201000198",
-        "89719736000128",
         "93489243001600",
         "94214368000104",
         "94779899000136"
@@ -74,9 +90,45 @@
       "lon": -51.143702,
       "concorrentes": [
         {
-          "cnpj": "63657421000100",
-          "nome": "POSTO REDE SALVARO 37 LTDA",
-          "bairro": "Rio Branco",
+          "cnpj": "13597351000173",
+          "nome": "POSTO DE COMBUSTIVEIS RINCAO GAUCHO LTDA",
+          "bairro": "Rincao Gaucho",
+          "municipio": "Estancia Velha"
+        },
+        {
+          "cnpj": "05251142000145",
+          "nome": "ABASTECEDORA DE COMBUSTIVEIS ESTANCIA VELHA LTDA",
+          "bairro": "Rincao Dos Ilheus",
+          "municipio": "Estancia Velha"
+        },
+        {
+          "cnpj": "89668529000191",
+          "nome": "ABASTECEDORA DE COMBUSTIVEIS SANTUARIO LTDA",
+          "bairro": "Alpes Do Vale",
+          "municipio": "Novo Hamburgo"
+        },
+        {
+          "cnpj": "03798177000173",
+          "nome": "QUINTINO E LEAO COMERCIO DE COMBUSTIVEIS LTDA",
+          "bairro": "Uniao",
+          "municipio": "Estancia Velha"
+        },
+        {
+          "cnpj": "07473735004500",
+          "nome": "SIM REDE DE POSTOS LTDA",
+          "bairro": "Rincao",
+          "municipio": "Novo Hamburgo"
+        },
+        {
+          "cnpj": "02992873000153",
+          "nome": "POSTO BOM JARDIM-COMERCIO DE COMBUSTIVEIS LTDA.",
+          "bairro": "Cidade Nova",
+          "municipio": "Ivoti"
+        },
+        {
+          "cnpj": "33951031000187",
+          "nome": "POSTO TOPGAS COMBUSTIVEIS LTDA",
+          "bairro": "Centro",
           "municipio": "Novo Hamburgo"
         },
         {
@@ -86,64 +138,10 @@
           "municipio": "Novo Hamburgo"
         },
         {
-          "cnpj": "33951031000187",
-          "nome": "POSTO TOPGAS COMBUSTIVEIS LTDA",
-          "bairro": "Centro",
+          "cnpj": "63657421000100",
+          "nome": "POSTO REDE SALVARO 37 LTDA",
+          "bairro": "Rio Branco",
           "municipio": "Novo Hamburgo"
-        },
-        {
-          "cnpj": "32293523000160",
-          "nome": "POSTO DE COMBUSTIVEIS PRIMAVERA LTDA",
-          "bairro": "Primavera",
-          "municipio": "Novo Hamburgo"
-        },
-        {
-          "cnpj": "07473735004500",
-          "nome": "SIM REDE DE POSTOS LTDA",
-          "bairro": "Rincao",
-          "municipio": "Novo Hamburgo"
-        },
-        {
-          "cnpj": "89668529000191",
-          "nome": "ABASTECEDORA DE COMBUSTIVEIS SANTUARIO LTDA",
-          "bairro": "Alpes Do Vale",
-          "municipio": "Novo Hamburgo"
-        },
-        {
-          "cnpj": "05251142000145",
-          "nome": "ABASTECEDORA DE COMBUSTIVEIS ESTANCIA VELHA LTDA",
-          "bairro": "Rincao Dos Ilheus",
-          "municipio": "Estancia Velha"
-        },
-        {
-          "cnpj": "64107562000111",
-          "nome": "VALE AUTO POSTO LTDA",
-          "bairro": "Scharlau",
-          "municipio": "Sao Leopoldo"
-        },
-        {
-          "cnpj": "13597351000173",
-          "nome": "POSTO DE COMBUSTIVEIS RINCAO GAUCHO LTDA",
-          "bairro": "Rincao Gaucho",
-          "municipio": "Estancia Velha"
-        },
-        {
-          "cnpj": "03798177000173",
-          "nome": "QUINTINO E LEAO COMERCIO DE COMBUSTIVEIS LTDA",
-          "bairro": "Uniao",
-          "municipio": "Estancia Velha"
-        },
-        {
-          "cnpj": "62681779000105",
-          "nome": "AUTO POSTO CAMPO BOM LTDA",
-          "bairro": "Industrial Norte",
-          "municipio": "Campo Bom"
-        },
-        {
-          "cnpj": "02992873000153",
-          "nome": "POSTO BOM JARDIM-COMERCIO DE COMBUSTIVEIS LTDA.",
-          "bairro": "Cidade Nova",
-          "municipio": "Ivoti"
         },
         {
           "cnpj": "42641390000129",
@@ -152,9 +150,21 @@
           "municipio": "Ivoti"
         },
         {
-          "cnpj": "03613556000141",
-          "nome": "POSTO MONTREAL LTDA.",
-          "bairro": "Centro",
+          "cnpj": "32293523000160",
+          "nome": "POSTO DE COMBUSTIVEIS PRIMAVERA LTDA",
+          "bairro": "Primavera",
+          "municipio": "Novo Hamburgo"
+        },
+        {
+          "cnpj": "62681779000105",
+          "nome": "AUTO POSTO CAMPO BOM LTDA",
+          "bairro": "Industrial Norte",
+          "municipio": "Campo Bom"
+        },
+        {
+          "cnpj": "64107562000111",
+          "nome": "VALE AUTO POSTO LTDA",
+          "bairro": "Scharlau",
           "municipio": "Sao Leopoldo"
         },
         {
@@ -174,6 +184,12 @@
           "nome": "WENDLING COMERCIO DE COMBUSTIVEIS LTDA",
           "bairro": "Primavera",
           "municipio": "Dois Irmaos"
+        },
+        {
+          "cnpj": "03613556000141",
+          "nome": "POSTO MONTREAL LTDA.",
+          "bairro": "Centro",
+          "municipio": "Sao Leopoldo"
         },
         {
           "cnpj": "19588456000142",
@@ -296,6 +312,7 @@
         "89297238000134",
         "89470462002715",
         "89719736000128",
+        "91789750000654",
         "93489243001600",
         "93489243005770",
         "94214368000104",
@@ -310,9 +327,9 @@
       "lon": -51.057844,
       "concorrentes": [
         {
-          "cnpj": "62681779000105",
-          "nome": "AUTO POSTO CAMPO BOM LTDA",
-          "bairro": "Industrial Norte",
+          "cnpj": "21024975000200",
+          "nome": "POSTO RS 239 DERIVADOS DE PETROLEO LTDA",
+          "bairro": "Zona Industrial Norte",
           "municipio": "Campo Bom"
         },
         {
@@ -322,33 +339,15 @@
           "municipio": "Campo Bom"
         },
         {
-          "cnpj": "63649137000191",
-          "nome": "POSTO REDE SALVARO 40 LTDA",
-          "bairro": "Dona Augusta",
+          "cnpj": "62681779000105",
+          "nome": "AUTO POSTO CAMPO BOM LTDA",
+          "bairro": "Industrial Norte",
           "municipio": "Campo Bom"
         },
         {
-          "cnpj": "89668529000191",
-          "nome": "ABASTECEDORA DE COMBUSTIVEIS SANTUARIO LTDA",
-          "bairro": "Alpes Do Vale",
-          "municipio": "Novo Hamburgo"
-        },
-        {
-          "cnpj": "21024975000200",
-          "nome": "POSTO RS 239 DERIVADOS DE PETROLEO LTDA",
-          "bairro": "Zona Industrial Norte",
-          "municipio": "Campo Bom"
-        },
-        {
-          "cnpj": "04060196000160",
-          "nome": "POSTO ROTA 239 ABASTECEDORA DE COMBUSTIVEIS E SERVICOS LTDA",
-          "bairro": "Centro",
-          "municipio": "Sapiranga"
-        },
-        {
-          "cnpj": "04750332000144",
-          "nome": "POSTO FERRABRAZ LTDA",
-          "bairro": "Voo Livre",
+          "cnpj": "96735022000330",
+          "nome": "AUTO SERVICO LINDOLFO COLLOR LTDA",
+          "bairro": "Santa Fe",
           "municipio": "Sapiranga"
         },
         {
@@ -358,10 +357,28 @@
           "municipio": "Sapiranga"
         },
         {
-          "cnpj": "96735022000330",
-          "nome": "AUTO SERVICO LINDOLFO COLLOR LTDA",
-          "bairro": "Santa Fe",
+          "cnpj": "04060196000160",
+          "nome": "POSTO ROTA 239 ABASTECEDORA DE COMBUSTIVEIS E SERVICOS LTDA",
+          "bairro": "Centro",
           "municipio": "Sapiranga"
+        },
+        {
+          "cnpj": "89668529000191",
+          "nome": "ABASTECEDORA DE COMBUSTIVEIS SANTUARIO LTDA",
+          "bairro": "Alpes Do Vale",
+          "municipio": "Novo Hamburgo"
+        },
+        {
+          "cnpj": "04750332000144",
+          "nome": "POSTO FERRABRAZ LTDA",
+          "bairro": "Voo Livre",
+          "municipio": "Sapiranga"
+        },
+        {
+          "cnpj": "63657467000129",
+          "nome": "POSTO REDE SALVARO 38 LTDA",
+          "bairro": "Industrial Norte",
+          "municipio": "Campo Bom"
         }
       ],
       "descartados": [
@@ -397,7 +414,7 @@
         "57468945000150",
         "57861618000163",
         "63647904000123",
-        "63657467000129",
+        "63649137000191",
         "96735022000411"
       ],
       "corredor": {
@@ -412,13 +429,38 @@
       "lat": -29.651635,
       "lon": -51.156595,
       "descartados": [
-        "27360993000835"
+        "02520251000122",
+        "02992873000153",
+        "06057193000101",
+        "06354412000106",
+        "07378914000130",
+        "07473735004500",
+        "07704140000190",
+        "07779562000124",
+        "07852300000148",
+        "08210696000192",
+        "12165865000197",
+        "13597351000173",
+        "20248646000108",
+        "21775558000119",
+        "27360993000835",
+        "28046566000173",
+        "30623059000105",
+        "33951031000187",
+        "40386573000110",
+        "42641390000129",
+        "49454070000109",
+        "63647904000123",
+        "63657421000100",
+        "65498026000157",
+        "89719736000128",
+        "94779899000136"
       ],
       "concorrentes": [
         {
-          "cnpj": "62719479000178",
-          "nome": "POSTO RODA MAIS 10 LTDA",
-          "bairro": "Quintas",
+          "cnpj": "05251142000145",
+          "nome": "ABASTECEDORA DE COMBUSTIVEIS ESTANCIA VELHA LTDA",
+          "bairro": "Rincao Dos Ilheus",
           "municipio": "Estancia Velha"
         },
         {
@@ -434,10 +476,34 @@
           "municipio": "Estancia Velha"
         },
         {
-          "cnpj": "05251142000145",
-          "nome": "ABASTECEDORA DE COMBUSTIVEIS ESTANCIA VELHA LTDA",
-          "bairro": "Rincao Dos Ilheus",
+          "cnpj": "62719479000178",
+          "nome": "POSTO RODA MAIS 10 LTDA",
+          "bairro": "Quintas",
           "municipio": "Estancia Velha"
+        },
+        {
+          "cnpj": "40051667000138",
+          "nome": "POSTO MONTE ALPHA COMERCIO DE COMBUSTIVEIS LTDA",
+          "bairro": "Centro",
+          "municipio": "Estancia Velha"
+        },
+        {
+          "cnpj": "91789750000654",
+          "nome": "A. J. KOCH LTDA",
+          "bairro": "Rosas",
+          "municipio": "Estancia Velha"
+        },
+        {
+          "cnpj": "08061478000486",
+          "nome": "ABASTECEDORA DE COMBUSTIVEIS NOVO HAMBURGO LTDA",
+          "bairro": "Primavera",
+          "municipio": "Novo Hamburgo"
+        },
+        {
+          "cnpj": "89668529000191",
+          "nome": "ABASTECEDORA DE COMBUSTIVEIS SANTUARIO LTDA",
+          "bairro": "Alpes Do Vale",
+          "municipio": "Novo Hamburgo"
         }
       ]
     },
@@ -447,15 +513,31 @@
       "lat": -29.666545,
       "lon": -51.170074,
       "descartados": [
-        "27360993000754"
+        "02520251000122",
+        "06354412000106",
+        "07378914000130",
+        "07473735004500",
+        "07704140000190",
+        "07852300000148",
+        "08061478000486",
+        "08210696000192",
+        "13597351000173",
+        "20248646000108",
+        "27360993000754",
+        "30623059000105",
+        "32293523000160",
+        "33951031000187",
+        "40386573000110",
+        "45317522000230",
+        "49454070000109",
+        "56323195000165",
+        "63657421000100",
+        "65498026000157",
+        "89668529000191",
+        "94214368000104",
+        "94779899000136"
       ],
       "concorrentes": [
-        {
-          "cnpj": "62719479000178",
-          "nome": "POSTO RODA MAIS 10 LTDA",
-          "bairro": "Quintas",
-          "municipio": "Estancia Velha"
-        },
         {
           "cnpj": "03798177000173",
           "nome": "QUINTINO E LEAO COMERCIO DE COMBUSTIVEIS LTDA",
@@ -472,6 +554,30 @@
           "cnpj": "05251142000145",
           "nome": "ABASTECEDORA DE COMBUSTIVEIS ESTANCIA VELHA LTDA",
           "bairro": "Rincao Dos Ilheus",
+          "municipio": "Estancia Velha"
+        },
+        {
+          "cnpj": "62719479000178",
+          "nome": "POSTO RODA MAIS 10 LTDA",
+          "bairro": "Quintas",
+          "municipio": "Estancia Velha"
+        },
+        {
+          "cnpj": "40051667000138",
+          "nome": "POSTO MONTE ALPHA COMERCIO DE COMBUSTIVEIS LTDA",
+          "bairro": "Centro",
+          "municipio": "Estancia Velha"
+        },
+        {
+          "cnpj": "89719736000128",
+          "nome": "MECANICA WINTER LTDA",
+          "bairro": "Centro",
+          "municipio": "Estancia Velha"
+        },
+        {
+          "cnpj": "91789750000654",
+          "nome": "A. J. KOCH LTDA",
+          "bairro": "Rosas",
           "municipio": "Estancia Velha"
         }
       ]
