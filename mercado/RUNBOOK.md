@@ -151,6 +151,7 @@ segmento saíram).
   (`mercado/estimativas.enc.json`, cifrado) usa fator = informado ÷ régua no mês `ref`.
   Conferida nas nossas unidades, a régua erra perto de 10% no total por posto.
 - **SOM** = nossas compras ÷ SAM. Sem meta definida (o Samuel avalia o painel antes).
+  Aba Expansão, **Teste da premissa** (24/12/2026): cada unidade com até 36 meses na rede, mês a mês desde a 1ª compra, compras ÷ padrão cheio de cada perfil contra o marco da rampa. Chips vermelhos de **dado parado**: compras sem dia novo há mais de 3 dias, venda diária há mais de 5, ANP mensal atrasada (`parados()`).
   Aba Evolução, tabela **Crescimento por unidade** (24/12/2026): crescimento de cada unidade contra ela mesma no mesmo período do ano anterior ("nova" no primeiro ano), com TAM e mesmas unidades da rede; cor pela diferença contra o TAM.
   O SAM da rede/seleção só junta a área das unidades que **compraram no período** (`ativas()`): a AS não entra antes de jul/2026 (28/11/2026 — antes os concorrentes dela baixavam o SOM da rede abaixo do de SF e PS).
 - **Prévia** (regra de 16/11/2026, substitui a de 15/11): mês sem ANP = o MESMO MÊS DO ANO

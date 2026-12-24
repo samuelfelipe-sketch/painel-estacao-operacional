@@ -288,6 +288,23 @@
   }
 
   /* ---------- chips de contexto ---------- */
+  /* aviso de dado parado (pedido de 24/12/2026): cada fonte tem a sua tarefa automática; se uma falhar,
+     o painel avisa em vez de mostrar o último dado como se fosse de hoje */
+  function parados() {
+    var hoje = new Date(), out = [], ms = mesesSap(), ult = ms[ms.length - 1];
+    var dias = function (iso) { var d = new Date(iso + 'T12:00:00'); return Math.floor((hoje - d) / 864e5); };
+    var dm = function (iso) { return iso.slice(8, 10) + '/' + iso.slice(5, 7); };
+    var cob = ult && sapMes(ult).cobertura ? sapMes(ult).cobertura.ate : null;
+    if (cob && dias(cob) > 3) out.push(['Compras paradas em ' + dm(cob), 'A atualização diária das compras (Argo) não trouxe dias novos há ' + dias(cob) + ' dias.']);
+    var dd = D.diario && D.diario.ultimo;
+    if (dd && dias(dd) > 5) out.push(['Venda diária parada em ' + dm(dd), 'A venda diária do RS (ANP) não é atualizada há ' + dias(dd) + ' dias; o mês sem fechamento usa a prévia por tendência.']);
+    var ma = mesesAnp(), uA = ma[ma.length - 1];
+    if (uA) {
+      var y = hoje.getFullYear(), m = hoje.getMonth() + 1, atras = (y * 12 + m) - (+uA.slice(0, 4) * 12 + +uA.slice(5, 7));
+      if (atras > 2 || (atras === 2 && hoje.getDate() >= 28)) out.push(['ANP mensal parada em ' + mesLbl(uA), 'A ANP costuma fechar o mês anterior até o fim do mês seguinte; a base daqui não recebe mês novo desde ' + mesLbl(uA) + '.']);
+    }
+    return out;
+  }
   function chips() {
     var c = [], ma = mesesAnp(), ultA = ma[ma.length - 1], ms = mesesSap(), ult = ms[ms.length - 1];
     var cob = ult && sapMes(ult).cobertura ? sapMes(ult).cobertura.ate : null;
@@ -299,6 +316,7 @@
     if (pFor.length) c.push('<span class="chip alerta" title="A ANP ainda não publicou: mesmo mês do ano passado × crescimento médio dos últimos 12 meses">Prévia: mercado de ' + pFor.map(mesLbl).join(', ') + ' projetado</span>');
     if (curso.length) c.push('<span class="chip alerta" title="Compras até o último dia lançado, projetadas pelo ritmo para o mês inteiro">' + curso.map(mesLbl).join(', ') + ' em curso (até dia ' + sapMes(curso[0]).cobertura.ate.slice(8) + ')</span>');
     meses.filter(function (m) { return !ehPrevia(m) && anpParcial(m); }).forEach(function (m) { c.push('<span class="chip alerta">ANP ainda fechando ' + mesLbl(m) + '</span>'); });
+    parados().forEach(function (x) { c.push('<span class="chip parado" title="' + esc(x[1]) + '">' + esc(x[0]) + '</span>'); });
     el('chips').innerHTML = c.join('');
     el('ref').textContent = 'ANP ' + (D.anp.gerado_em || '').slice(0, 10).split('-').reverse().join('/') + ' · Sapatão ' + (D.sapatao.atualizado_em || '').slice(0, 10).split('-').reverse().join('/');
   }
@@ -723,6 +741,29 @@
     return ajudaBox(li, 'Como as contas deste posto são feitas');
   }
   var EXP_ABERTOS = {};
+  /* Teste da premissa (pedido de 24/12/2026): a rampa da Expansão parte do padrão das nossas unidades de
+     referência. Cada unidade que entrou na rede nos últimos 36 meses é medida contra esse padrão, mês a mês
+     desde a primeira compra: compras ÷ padrão cheio de cada perfil (bicos dela × litros por bico, com teto),
+     ao lado do que a rampa previa naquele mês. Verde = acima da rampa. */
+  function testeRampa(PF, RP, comTeto, gs) {
+    var box = el('expTeste'); if (!box) return;
+    var ms = mesesSap(), R = D.raio.unidades, ks = Object.keys(PF), ini0 = ms[0], blocos = [];
+    var prev = function (n) { for (var i = 0; i < RP.length; i++) if (n <= RP[i].m) return RP[i].f; return 1; };
+    codigosUn().forEach(function (u) {
+      var inf = R[u] && R[u].infra; if (!inf) return;
+      var pri = ms.filter(function (m) { return brutoUn(m, u, 'tot') > 0; })[0];
+      if (!pri || pri === ini0) return;
+      var meus = ms.filter(function (m) { return m >= pri; }); if (meus.length > 36) return;
+      var cheio = {}; ks.forEach(function (k) { var v = 0, ok = false; gs.forEach(function (G) { var x = PF[k].g[G[0]], b = inf['b' + G[1]]; if (!x || !b) return; var br = b * x.l; v += comTeto && br > x.teto ? x.teto : br; ok = true; }); cheio[k] = ok ? v : null; });
+      var lin = meus.slice().reverse().map(function (m, i) {
+        var n = meus.length - i, real = nos(m, [u]), f = prev(n);
+        return '<tr><td>' + mesLbl(m) + (sapParcial(m) ? '<span class="parc">EM CURSO</span>' : '') + ' <small class="falta">mês ' + n + '</small></td><td class="num">' + num(real, 0) + '</td><td class="num">' + num(f * 100, 0) + '%</td>' +
+          ks.map(function (k) { var c = cheio[k]; if (!c) return '<td class="num">' + traco() + '</td>'; var x = real / c; return '<td class="num"><b class="' + cls(x - f) + '">' + num(x * 100, 0) + '%</b></td>'; }).join('') + '</tr>';
+      });
+      blocos.push('<h3 class="exp-teste-un">' + esc(UNID()[u].nome) + ' <small class="falta">desde ' + esc(mesLbl(pri)) + '</small></h3><div class="tabela"><table class="rk"><thead><tr><th>Mês</th><th class="num">Compras (m³)</th><th class="num" title="Fração do padrão que a rampa prevê para o próximo marco (6, 12, 24 ou 36 meses)">Marco da rampa</th>' + ks.map(function (k) { return '<th class="num">' + esc(PF[k].nome) + '</th>'; }).join('') + '</tr></thead><tbody>' + lin.join('') + '</tbody></table></div>');
+    });
+    box.innerHTML = blocos.length ? '<details class="dobra" open><summary>Teste da premissa: unidades novas</summary><p class="nota" title="Padrão cheio = bicos da unidade × litros por bico da referência de cada perfil, com teto. Mês em curso projetado pelo ritmo. Compras, não vendas: o primeiro mês pode trazer o enchimento dos tanques.">Compras ÷ padrão cheio de cada perfil. Verde = acima do que a rampa previa.</p>' + blocos.join('') + '</details>' : '';
+  }
   function expansao() {
     var bt = document.querySelector('#abas button[data-aba="expansao"]'), box = el('expFichas');
     var gere = podeGerir();
@@ -741,6 +782,7 @@
         var pf = PF[k];
         return gs.map(function (G, i) { var x = pf.g[G[0]]; return '<tr><td>' + (i ? '' : '<b>' + esc(pf.nome) + '</b> <small class="falta">' + esc(pf.rot) + '</small>') + '</td><td>' + G[2] + '</td>' + RP.map(function (r) { return '<td class="num">' + (x ? mil(x.l * r.f) : '—') + '</td>'; }).join('') + '<td class="num">' + (x && comTeto ? num(x.teto, 0) : '—') + '</td></tr>'; }).join('');
       }).join('') + '</tbody></table></div><p class="nota">Mil litros por bico por mês.</p></details>';
+    testeRampa(PF, RP, comTeto, gs);
     box.innerHTML = D.exp.candidatos.map(function (c, idx) {
       var p = postoArea(c.cnpj);
       if (!p) return '<div class="ficha"><div class="ficha-topo"><h3>' + esc(c.apelido) + '</h3>' + (gere ? '<button type="button" class="exp-rem" data-rem="' + esc(c.cnpj) + '">Remover</button>' : '') + '</div><p class="falta">Posto não encontrado no cadastro da ANP da região.</p></div>';

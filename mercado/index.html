@@ -51,6 +51,8 @@ select.mes{font-family:var(--f-titulo);font-size:13px;font-weight:600;border:1px
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;border-radius:999px;padding:5px 11px;background:#fff;border:1px solid var(--linha);color:var(--tinta-suave)}
 .chip b{color:var(--tinta);font-weight:600}
+.chip.parado{background:#FAEAE7;border-color:#E9B7AE;color:var(--ruim)}
+.exp-teste-un{font-size:15px;margin:16px 0 6px}
 .chip.alerta{background:var(--aviso-fundo);border-color:var(--aviso-borda);color:var(--laranja-escuro)}
 .bombas{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .bomba{background:#fff;padding:14px 16px;min-width:0}
@@ -337,6 +339,7 @@ html,body{overflow-anchor:none} /* quem segura a tela no lugar ao trocar uma op�
     </form>
     <div id="expPadrao"></div>
     <div id="expFichas"></div>
+    <div id="expTeste"></div>
   </section>
 
   <section class="card aba" data-aba="fontes" aria-labelledby="t-fontes" hidden>
@@ -370,7 +373,7 @@ function mostra(){
   abriu=true;
   document.getElementById('carregando').hidden=true;
   document.getElementById('app').hidden=false;
-  var s=document.createElement('script');s.src='mercado.js?v=37';document.body.appendChild(s);
+  var s=document.createElement('script');s.src='mercado.js?v=38';document.body.appendChild(s);
 }
 function falha(msg){if(!abriu)document.getElementById('carregando').innerHTML='<b>Não foi possível abrir o painel</b>'+msg;}
 async function decifraDoc(doc){
