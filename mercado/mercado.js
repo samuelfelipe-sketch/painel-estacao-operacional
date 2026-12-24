@@ -229,7 +229,7 @@
     return t;
   }
   function lista(u) { return ((D.raio.unidades[u] || {}).postos || []).filter(function (p) { return !p.fora_do_cadastro; }); }
-  /* unidades que compraram em algum dos meses: a área de uma unidade sem compra (a AS antes de 2026, p.ex.) não entra
+  /* unidades que compraram em algum dos meses: a área de uma unidade sem compra (a Un5 antes de 2026, p.ex.) não entra
      no SAM da rede — senão os concorrentes dela diluem o SOM sem que haja volume nosso do outro lado */
   function ativas(ms, uu) { return uu.filter(function (u) { return ms.some(function (m) { return nos(m, [u]) > 0; }); }); }
   function uniao(uu) { var vis = {}, r = []; uu.forEach(function (u) { lista(u).forEach(function (p) { if (!vis[p.cnpj]) { vis[p.cnpj] = 1; r.push(p); } }); }); return r; }
@@ -476,6 +476,34 @@
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     svg.innerHTML = g + barras + rot;
   }
+  /* Crescimento por unidade (pedido de 24/12/2026): cada unidade contra ela mesma no mesmo período do ano anterior,
+     ao lado do TAM e das mesmas unidades da rede. Cor = ganhou (verde) ou perdeu (vermelho) do TAM. */
+  function anoUnidades(anos, us) {
+    var t = el('tAnoUn'); if (!t) return;
+    el('n-anoUn').textContent = 'Var. contra o mesmo período do ano anterior. Verde = cresceu mais que o TAM.';
+    t.querySelector('thead').innerHTML = '<tr><th>Período</th><th class="num mo">TAM</th>' + (us.length > 1 ? '<th class="num">' + esc(todasUn() ? 'Rede' : 'Seleção') + ' <small>mesmas</small></th>' : '') + us.map(function (u) { return '<th class="num">' + esc(UNID()[u].nome) + '</th>'; }).join('') + '</tr>';
+    function cel(a, b, gT, nova) {
+      if (nova) return '<td class="num"><span class="falta">nova</span></td>';
+      var g = cresc(a, b); if (g == null) return '<td class="num">' + traco() + '</td>';
+      var d = gT != null ? g - gT : null;
+      return '<td class="num"' + (d != null ? ' title="' + pp(d, 1) + ' vs TAM"' : '') + '><b class="' + (d != null ? cls(d) : 'ne') + '">' + sinal(g) + '</b></td>';
+    }
+    function linha(rot, ms, clsTr) {
+      var base = ms.map(anoAnt), tam = tamDe(ms);
+      var tamA = base.every(function (b) { return mktReal(b, 'rev'); }) ? tamDe(base) : null, temB = base.every(sapMes), gT = cresc(tamA, tam);
+      var mesmas = temB ? us.filter(function (u) { return nosDe(base, [u]) > 0 && nosDe(ms, [u]) > 0; }) : [];
+      return '<tr' + (clsTr ? ' class="' + clsTr + '"' : '') + '><td>' + rot + '</td><td class="num mo">' + fmtVar(gT) + '</td>' +
+        (us.length > 1 ? cel(mesmas.length ? nosDe(base, mesmas) : null, mesmas.length ? nosDe(ms, mesmas) : null, gT) : '') +
+        us.map(function (u) { var a = temB ? nosDe(base, [u]) : null, b = nosDe(ms, [u]); return cel(a, b, gT, temB && !(a > 0) && b > 0); }).join('') + '</tr>';
+    }
+    var linhas = [], mv = mesesValidos();
+    if (mv.length) linhas.push(linha('<b>' + esc(perLbl(st.mes)) + '</b> <small class="falta">filtro</small>', mv, 'dest'));
+    Object.keys(anos).sort().reverse().forEach(function (a) {
+      var ms = anos[a], pv = ms.some(function (m) { return ehPrevia(m) || sapParcial(m); });
+      linhas.push(linha('<b>' + a + '</b> <small class="falta">' + mesLbl(ms[0]).slice(0, 3) + (ms.length > 1 ? '–' + mesLbl(ms[ms.length - 1]).slice(0, 3) : '') + '</small>' + (pv ? '<span class="parc">PRÉVIA</span>' : ''), ms, ''));
+    });
+    t.querySelector('tbody').innerHTML = linhas.join('');
+  }
   function evolucao() {
     var us = unSel(), todos = mesesSap().filter(function (m) { return mktP(m, 'rev'); });
     /* 1) SOM mês a mês por unidade */
@@ -508,6 +536,7 @@
     var anos = {}, linhas = [];
     todos.forEach(function (m) { (anos[m.slice(0, 4)] = anos[m.slice(0, 4)] || []).push(m); });
     graficoAno(anos, us);
+    anoUnidades(anos, us);
     Object.keys(anos).sort().reverse().forEach(function (a) {
       var ms = anos[a], pv = ms.some(function (m) { return ehPrevia(m) || sapParcial(m); });
       linhas.push(linhaEvo('<b>' + a + '</b> <small class="falta">' + mesLbl(ms[0]).slice(0, 3) + (ms.length > 1 ? '–' + mesLbl(ms[ms.length - 1]).slice(0, 3) : '') + '</small>' + (pv ? '<span class="parc">PRÉVIA</span>' : ''), ms, 'total ano'));
