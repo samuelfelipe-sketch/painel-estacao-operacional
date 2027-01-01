@@ -120,11 +120,12 @@ function leCTe(t) {
 }
 
 function leNotaAvulsa(t) {
-  const re = new RegExp(`(\\d{2}/\\d{2}/\\d{4}) (\\d{2}:\\d{2}) (\\d+) (\\S+) (.+?) (${VAL})(?= |$)|Total Geral: (${VAL})`, 'g');
+  const re = new RegExp(`(\\d{2}/\\d{2}/\\d{4}) (\\d{2}:\\d{2}) (\\d+) (\\S+) (.+?) (${VAL})(?= |$)|Total Geral: ((?:[\\d.] ?)+, ?\\d ?\\d)(?!\\d)`, 'g');
+  /* o conector às vezes quebra o total em duas linhas ("…,7" + "6"): emenda; a soma das notas segue conferindo */
   const docs = [], erros = [];
   let tg = null;
   for (const m of t.matchAll(re)) {
-    if (m[7]) { tg = num(m[7]); continue; }
+    if (m[7]) { const v = m[7].replace(/ /g, ''); if (new RegExp(`^${VAL}$`).test(v)) tg = num(v); continue; }
     if (!/^[A-Z]{1,3}$/.test(m[4])) continue; /* série da nota (NA): descarta casamentos fora da tabela */
     const cliente = m[5].split(/ \d+ - DRE /)[0];
     docs.push({ data: m[1], cliente, valor: num(m[6]) });
